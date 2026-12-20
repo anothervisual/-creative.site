@@ -314,6 +314,46 @@ footer{max-width:var(--max);margin:0 auto;padding:44px 20px 56px;display:flex;al
 .home-page-card .folder-cover::after{background:linear-gradient(0deg,rgba(12,11,10,.34),transparent 60%)}
 @media(max-width:600px){.home-page-grid{grid-template-columns:1fr;gap:16px}.welcome-intro{padding:42px 25px 76px;border-radius:24px}.intro-signature{bottom:22px;left:25px;right:auto;font-size:8px}.home-hero-visual{margin:32px auto 8px;border-radius:26px}.hero-art-chip{font-size:8px;padding:8px 10px}.chip-one{left:5%}.chip-two{right:5%}.hero-art-orbit{width:320px}}
 
+
+/* Home photography: real editorial photos, no generated-style illustrations */
+.home-hero-visual{height:clamp(230px,34vw,370px);max-width:710px;margin:46px auto 10px;position:relative;display:block;overflow:hidden;border:1px solid rgba(226,188,139,.28);border-radius:32px;box-shadow:0 28px 64px rgba(0,0,0,.36);background:#151412;transform:perspective(1000px) rotateX(1deg)}
+.home-photo-caption span{color:#efcf98;font-size:10px;font-weight:800;letter-spacing:.2em}.home-photo-caption b{font-family:var(--font-d);font-size:clamp(17px,2.8vw,25px);font-weight:600}
+.home-page-grid{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:23px}
+.home-page-card{grid-column:span 2;box-shadow:0 18px 44px rgba(0,0,0,.24);border-color:rgba(226,188,139,.2)}
+.home-page-card:nth-child(4){grid-column:2/span 2}.home-page-card:nth-child(5){grid-column:4/span 2}
+.home-page-card .folder-cover{aspect-ratio:16/10;background:#171512}
+.home-page-card .cover-art{width:100%;height:100%;display:block;transform:scale(1.005);transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+.home-page-card:hover .cover-art{transform:scale(1.055)}
+.home-page-card .folder-cover::after{background:linear-gradient(0deg,rgba(12,11,10,.72),rgba(12,11,10,.02) 68%)}
+.home-cover-label{position:absolute;z-index:2;left:17px;bottom:15px;padding:7px 11px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(15,14,12,.42);backdrop-filter:blur(12px);color:#fff;font-size:10px;font-weight:800;letter-spacing:.16em}
+@media(max-width:980px){.home-page-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}.home-page-card{grid-column:auto}.home-page-card:nth-child(4),.home-page-card:nth-child(5){grid-column:auto}}
+
+
+/* Restore the original abstract lens illustration in the Home hero only */
+.home-hero-visual{height:clamp(220px,34vw,360px);max-width:710px;margin:46px auto 10px;position:relative;display:grid;place-items:center;isolation:isolate;perspective:900px;overflow:hidden;border-radius:38px;background:radial-gradient(ellipse at 50% 50%,rgba(209,169,108,.14),rgba(19,18,16,.15) 42%,transparent 74%);border:0;box-shadow:none;transform:none}
+.hero-art-halo{position:absolute;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(217,183,126,.25),rgba(217,183,126,.03) 62%,transparent 72%);filter:blur(5px)}
+.hero-art-orbit{position:absolute;width:390px;height:150px;border:1px solid rgba(226,188,139,.3);border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 30px rgba(197,155,98,.06)}
+.orbit-b{width:330px;height:205px;transform:rotate(42deg);border-color:rgba(226,188,139,.16)}
+.hero-lens{width:178px;height:178px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#463b2c,#141311 70%);border:1px solid rgba(238,207,155,.72);box-shadow:0 24px 60px rgba(0,0,0,.48),inset 0 0 24px rgba(255,255,255,.08);transform:rotateX(9deg) rotateY(-12deg);animation:lensFloat 5s ease-in-out infinite}
+.lens-ring{width:138px;height:138px;border-radius:50%;display:grid;place-items:center;border:7px double rgba(217,183,126,.56);background:radial-gradient(circle at 36% 30%,#8b704a,#27231d 42%,#0a0b0d 76%);box-shadow:inset 0 0 28px #000,0 0 25px rgba(217,183,126,.13)}
+.lens-core{width:67px;height:67px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(239,213,168,.75);background:radial-gradient(circle at 35% 25%,#d6ba88,#332a20 63%,#111);color:#fff0d1;font-family:var(--font-d);font-weight:700;letter-spacing:.04em;box-shadow:0 0 22px rgba(217,183,126,.22)}
+.hero-art-chip{position:absolute;z-index:2;padding:9px 14px;border-radius:999px;border:1px solid rgba(226,188,139,.32);background:rgba(18,17,15,.68);backdrop-filter:blur(12px);font-size:10px;font-weight:800;letter-spacing:.16em;color:#eddbbb;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.chip-one{top:22%;left:12%}.chip-two{bottom:19%;right:13%}
+@keyframes lensFloat{0%,100%{transform:rotateX(9deg) rotateY(-12deg) translateY(0)}50%{transform:rotateX(12deg) rotateY(-8deg) translateY(-9px)}}
+@media(max-width:600px){.home-hero-visual{margin:32px auto 8px;border-radius:26px}.hero-art-chip{font-size:8px;padding:8px 10px}.chip-one{left:5%}.chip-two{right:5%}.hero-art-orbit{width:320px}}
+
+
+/* Floating background music control */
+.music-toggle{position:fixed;right:20px;bottom:20px;z-index:10000;display:flex;align-items:center;gap:11px;padding:11px 16px;border:1px solid rgba(226,188,139,.52);border-radius:999px;background:rgba(23,21,18,.91);backdrop-filter:blur(16px);color:#fbf6ee;box-shadow:0 10px 32px rgba(0,0,0,.32);font:700 12px/1 "Plus Jakarta Sans",Arial,sans-serif;cursor:pointer;transition:transform .22s ease,background .22s ease,border-color .22s ease}
+.music-toggle:hover{transform:translateY(-3px);background:rgba(43,37,29,.97);border-color:#e2bc8b}
+.music-toggle:focus-visible{outline:2px solid #e2bc8b;outline-offset:3px}
+.music-icon{display:flex;align-items:center;justify-content:center;gap:2px;width:20px;height:18px;color:#e2bc8b}
+.music-icon i{display:block;width:2px;height:5px;border-radius:3px;background:currentColor;transition:height .2s ease}
+.music-toggle.is-playing .music-icon i{animation:musicBars .8s ease-in-out infinite alternate}
+.music-toggle.is-playing .music-icon i:nth-child(2){animation-delay:-.25s}.music-toggle.is-playing .music-icon i:nth-child(3){animation-delay:-.55s}.music-toggle.is-playing .music-icon i:nth-child(4){animation-delay:-.1s}
+@keyframes musicBars{from{height:4px}to{height:15px}}
+@media(max-width:600px){.music-toggle{right:12px;bottom:12px;padding:10px 13px;font-size:11px}}
+
 </style>
 </head>
 <body>
@@ -343,11 +383,10 @@ footer{max-width:var(--max);margin:0 auto;padding:44px 20px 56px;display:flex;al
 <a href="portfolio.html" class="btn btn-gold">Jelajahi Portfolio →</a>
 <a href="pricelist.html" class="btn btn-ghost">Lihat Pricelist</a>
 </div>
-<div class="home-hero-visual" aria-label="Ilustrasi abstrak lensa dan cahaya Another Visual">
+<div class="home-hero-visual" aria-label="Ilustrasi lensa abstrak Another Visual">
 <div class="hero-art-halo"></div><div class="hero-art-orbit orbit-a"></div><div class="hero-art-orbit orbit-b"></div>
 <div class="hero-lens"><div class="lens-ring"><div class="lens-core"><span>AV</span></div></div></div>
-<div class="hero-art-chip chip-one">VISUAL STORYTELLING</div><div class="hero-art-chip chip-two"> SINCE 2021</div>
-<div class="hero-art-spark spark-one"></div><div class="hero-art-spark spark-two"></div>
+<div class="hero-art-chip chip-one">VISUAL STORYTELLING</div><div class="hero-art-chip chip-two">SINCE 2021</div>
 </div>
 <div class="marquee"><div class="marquee-track" id="mqTrack"></div></div>
 </section>
@@ -365,6 +404,7 @@ footer{max-width:var(--max);margin:0 auto;padding:44px 20px 56px;display:flex;al
 <a href="filosofi.html" class="folder-card home-page-card tilt"><div class="folder-cover"><svg class="cover-art art-philosophy" viewBox="0 0 700 390" role="img" aria-label="Ilustrasi lensa artistik"><defs><linearGradient id="phbg" x2="1" y2="1"><stop stop-color="#26221d"/><stop offset="1" stop-color="#090a0b"/></linearGradient><radialGradient id="phlens"><stop stop-color="#d9b77e"/><stop offset=".34" stop-color="#544530"/><stop offset=".7" stop-color="#171819"/><stop offset="1" stop-color="#a77d42"/></radialGradient><linearGradient id="phline"><stop stop-color="#e6cb9b" stop-opacity=".05"/><stop offset=".5" stop-color="#e6cb9b" stop-opacity=".8"/><stop offset="1" stop-color="#e6cb9b" stop-opacity=".05"/></linearGradient></defs><rect width="700" height="390" fill="url(#phbg)"/><circle cx="350" cy="180" r="182" fill="none" stroke="url(#phline)" stroke-width="1"/><circle cx="350" cy="180" r="145" fill="none" stroke="#d9b77e" stroke-opacity=".22"/><circle cx="350" cy="180" r="108" fill="url(#phlens)" stroke="#e6cb9b" stroke-opacity=".8" stroke-width="2"/><circle cx="350" cy="180" r="70" fill="#111315" stroke="#a77d42" stroke-width="4"/><circle cx="350" cy="180" r="43" fill="#282a29" stroke="#e6cb9b" stroke-opacity=".7"/><circle cx="350" cy="180" r="19" fill="#d9b77e"/><path d="M130 315 Q350 265 570 315" fill="none" stroke="#d9b77e" stroke-opacity=".35"/><path d="M150 70h115M435 70h115" stroke="#d9b77e" stroke-opacity=".45"/><text x="350" y="350" fill="#eee4d2" opacity=".8" font-size="12" text-anchor="middle" letter-spacing="7" font-family="Arial">MELIHAT DENGAN RASA</text></svg><span class="home-cover-label">OUR PHILOSOPHY</span></div><div class="folder-info"><div><h3>Filosofi</h3><span>Cerita di balik setiap karya</span></div><div class="open-arrow">→</div></div></a>
 <a href="pricelist.html" class="folder-card home-page-card tilt"><div class="folder-cover"><svg class="cover-art art-services" viewBox="0 0 700 390" role="img" aria-label="Ilustrasi paket kreatif"><defs><linearGradient id="svbg" x2="1" y2="1"><stop stop-color="#30291f"/><stop offset="1" stop-color="#11100e"/></linearGradient><linearGradient id="svgold" x2="0" y2="1"><stop stop-color="#f0d29b"/><stop offset="1" stop-color="#9c6d35"/></linearGradient><filter id="svshadow"><feGaussianBlur stdDeviation="14"/></filter></defs><rect width="700" height="390" fill="url(#svbg)"/><ellipse cx="350" cy="316" rx="220" ry="28" fill="#000" opacity=".7" filter="url(#svshadow)"/><path d="M145 275 350 165l205 110-205 95z" fill="#4b3928" stroke="#d9b77e" stroke-opacity=".55"/><path d="M145 275v-92l205-112v94z" fill="#34291f" stroke="#d9b77e" stroke-opacity=".45"/><path d="M350 165V71l205 112v92z" fill="#241f1a" stroke="#d9b77e" stroke-opacity=".45"/><rect x="251" y="132" width="198" height="114" rx="10" transform="rotate(-2 251 132)" fill="#191817" stroke="url(#svgold)"/><rect x="268" y="146" width="165" height="85" rx="5" fill="#d9b77e"/><path d="M295 184h111M311 201h79" stroke="#30271d" stroke-width="5" stroke-linecap="round"/><circle cx="350" cy="103" r="23" fill="url(#svgold)"/><path d="M350 90v26M337 103h26" stroke="#3d2d1d" stroke-width="2"/><text x="350" y="350" fill="#eee4d2" opacity=".8" font-size="12" text-anchor="middle" letter-spacing="7" font-family="Arial">PAKET YANG PAS UNTUK ANDA</text></svg><span class="home-cover-label">OUR SERVICES</span></div><div class="folder-info"><div><h3>Pricelist</h3><span>Pilih paket sesuai cerita Anda</span></div><div class="open-arrow">→</div></div></a>
 <a href="tentang.html" class="folder-card home-page-card tilt"><div class="folder-cover"><svg class="cover-art art-about" viewBox="0 0 700 390" role="img" aria-label="Ilustrasi identitas tim Another Visual"><defs><linearGradient id="abg" x2="1" y2="1"><stop stop-color="#262a2a"/><stop offset="1" stop-color="#11100e"/></linearGradient><linearGradient id="avgold"><stop stop-color="#f2d7a3"/><stop offset="1" stop-color="#a9793f"/></linearGradient></defs><rect width="700" height="390" fill="url(#abg)"/><circle cx="350" cy="184" r="148" fill="none" stroke="#d9b77e" stroke-opacity=".12" stroke-width="1"/><circle cx="350" cy="184" r="113" fill="none" stroke="#d9b77e" stroke-opacity=".33" stroke-dasharray="3 10" stroke-width="2"/><path d="M196 222c28-74 90-116 154-116s126 42 154 116" fill="none" stroke="url(#avgold)" stroke-width="2" opacity=".75"/><circle cx="350" cy="172" r="72" fill="#171715" stroke="url(#avgold)" stroke-width="2"/><text x="350" y="190" text-anchor="middle" fill="url(#avgold)" font-size="54" font-weight="700" letter-spacing="-5" font-family="Arial">AV</text><path d="M237 281q113-64 226 0" fill="none" stroke="#d9b77e" stroke-opacity=".55"/><circle cx="196" cy="222" r="6" fill="#edd19c"/><circle cx="504" cy="222" r="6" fill="#edd19c"/><text x="350" y="350" fill="#eee4d2" opacity=".8" font-size="12" text-anchor="middle" letter-spacing="7" font-family="Arial">KREATIF • PERSONAL • PROFESIONAL</text></svg><span class="home-cover-label">MEET THE TEAM</span></div><div class="folder-info"><div><h3>Tentang Kami</h3><span>Kenali tim dan perusahaan kami</span></div><div class="open-arrow">→</div></div></a>
+<a href="portfolio.html" class="folder-card home-page-card tilt"><div class="folder-cover"><svg class="cover-art art-portfolio" viewBox="0 0 700 390" role="img" aria-label="Ilustrasi bingkai foto dan film"><defs><linearGradient id="pbg" x2="1" y2="1"><stop stop-color="#292720"/><stop offset="1" stop-color="#111113"/></linearGradient><linearGradient id="pgold" x2="0" y2="1"><stop stop-color="#f0d29b"/><stop offset="1" stop-color="#98703e"/></linearGradient></defs><rect width="700" height="390" fill="url(#pbg)"/><rect x="164" y="75" width="372" height="230" rx="20" fill="#171716" stroke="url(#pgold)" stroke-width="3"/><rect x="184" y="95" width="332" height="190" rx="10" fill="#30291f"/><path d="M200 262 286 169l58 58 49-74 109 109z" fill="#9b7b4e" opacity=".86"/><circle cx="430" cy="137" r="24" fill="#e1c38d"/><path d="M329 148v90l75-45z" fill="#f3dfbd"/><path d="M130 115h-22v24h22m440-24h22v24h-22M130 251h-22v24h22m440-24h22v24h-22" fill="none" stroke="#d9b77e" stroke-opacity=".45" stroke-width="4"/><text x="350" y="350" fill="#eee4d2" opacity=".8" font-size="12" text-anchor="middle" letter-spacing="7" font-family="Arial">SELECTED VISUAL STORIES</text></svg><span class="home-cover-label">SELECTED WORKS</span></div><div class="folder-info"><div><h3>Portfolio</h3><span>Lihat karya foto dan video kami</span></div><div class="open-arrow">→</div></div></a>
 <a href="kontak.html" class="folder-card home-page-card tilt"><div class="folder-cover"><svg class="cover-art art-contact" viewBox="0 0 700 390" role="img" aria-label="Ilustrasi komunikasi"><defs><linearGradient id="cbg" x2="1" y2="1"><stop stop-color="#29241e"/><stop offset="1" stop-color="#101012"/></linearGradient><linearGradient id="cgold" x2="1" y2="1"><stop stop-color="#efd19a"/><stop offset="1" stop-color="#a5753e"/></linearGradient><filter id="cglow"><feGaussianBlur stdDeviation="22"/></filter></defs><rect width="700" height="390" fill="url(#cbg)"/><circle cx="350" cy="190" r="118" fill="#d9b77e" opacity=".12" filter="url(#cglow)"/><rect x="227" y="110" width="246" height="157" rx="20" fill="#1a1917" stroke="url(#cgold)" stroke-width="2"/><path d="m238 125 112 90 112-90" fill="none" stroke="url(#cgold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M240 247l77-70M460 247l-77-70" fill="none" stroke="#d9b77e" stroke-opacity=".5" stroke-width="2"/><circle cx="190" cy="150" r="18" fill="#d9b77e" opacity=".8"/><circle cx="510" cy="218" r="12" fill="#d9b77e" opacity=".65"/><path d="M153 278h394" stroke="#d9b77e" stroke-opacity=".28"/><text x="350" y="330" fill="#eee4d2" opacity=".8" font-size="12" text-anchor="middle" letter-spacing="7" font-family="Arial">MULAI DARI SEBUAH CERITA</text></svg><span class="home-cover-label">LET'S CONNECT</span></div><div class="folder-info"><div><h3>Kontak</h3><span>Mari mulai rencanakan momen Anda</span></div><div class="open-arrow">→</div></div></a>
 </div>
 </section>
@@ -374,11 +414,11 @@ footer{max-width:var(--max);margin:0 auto;padding:44px 20px 56px;display:flex;al
 <div class="social-row">
 <a href="https://instagram.com/anothervisual_creative" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg></a>
 <a href="https://wa.me/6287765829615" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a9.9 9.9 0 0 0-8.55 14.9L2 22l5.27-1.38A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.93 12L18.1 17.3l-3.12.82-.18.03a8 8 0 0 1-4.03-1.08l-.27-.16-2.95.77.79-2.82-.18-.28A8 8 0 1 1 12 4Zm-3.3 3.7c-.2 0-.5.08-.7.32-.2.23-.76.75-.76 1.82s.78 2.11.89 2.26c.11.14 1.53 2.46 3.75 3.34.52.2.93.32 1.25.41.53.17 1.01.14 1.39.08.42-.06 1.3-.53 1.48-1.04.18-.51.18-.95.13-1.04-.05-.09-.2-.14-.42-.25-.22-.11-1.3-.64-1.5-.71-.2-.08-.35-.11-.5.11-.15.23-.58.71-.71.86-.13.15-.26.17-.48.06-.22-.11-.93-.34-1.77-1.09-.65-.58-1.09-1.3-1.22-1.52-.13-.23-.01-.35.1-.46.1-.1.22-.26.33-.39.11-.13.15-.23.22-.38.07-.15.04-.28-.02-.39-.06-.11-.5-1.2-.69-1.64-.18-.43-.36-.37-.5-.38Z"/></svg></a>
-<a href="/cdn-cgi/l/email-protection#e2838c8d968a8790948b9197838e88838983909683a2858f838b8ecc818d8f" class="social-circle" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5Zm2.3.5L12 11l7.7-5.5H4.3ZM4 7.4V19h16V7.4L12 13 4 7.4Z"/></svg></a>
+<a href="mailto:anothervisualjakarta@gmail.com" class="social-circle" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5Zm2.3.5L12 11l7.7-5.5H4.3ZM4 7.4V19h16V7.4L12 13 4 7.4Z"/></svg></a>
 </div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 
 /* Nav mobile */
 const menuToggle=document.getElementById("menuToggle"),navMenu=document.getElementById("navMenu");
@@ -407,8 +447,26 @@ document.addEventListener("contextmenu",e=>{if(e.target.tagName==="IMG")e.preven
 document.addEventListener("dragstart",e=>{if(e.target.tagName==="IMG")e.preventDefault()});
 
 </script>
-<audio id="backgroundMusic" loop><source src="musik/musik.mp3" type="audio/mpeg"></audio>
-<script>const music=document.getElementById("backgroundMusic");music.volume=0.5;window.addEventListener("load",()=>{music.play().catch(()=>{})});</script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ce62f36872cec7',t:'MTc5Nzc2Njk3Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ce62f36872cec7',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<button type="button" class="music-toggle" id="musicToggle" aria-label="Putar musik latar" aria-pressed="false" title="Musik latar">
+<span class="music-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="music-copy">Putar backsound</span>
+</button>
+<audio id="backgroundMusic" loop autoplay preload="auto"><source src="musik/backsound.wav" type="audio/wav"></audio>
+<script>
+(()=>{
+ const music=document.getElementById("backgroundMusic");
+ const button=document.getElementById("musicToggle");
+ const label=button?.querySelector(".music-copy");
+ if(!music||!button)return;
+ music.volume=0.14;
+ const paint=()=>{const playing=!music.paused;button.classList.toggle("is-playing",playing);button.setAttribute("aria-pressed",String(playing));button.setAttribute("aria-label",playing?"Matikan musik latar":"Putar musik latar");if(label)label.textContent=playing?"Matikan musik":"Putar backsound"};
+ button.addEventListener("click",async()=>{if(music.paused){try{await music.play()}catch(e){paint()}}else music.pause();paint()});
+ music.addEventListener("play",paint);music.addEventListener("pause",paint);
+ // Request autoplay on entry; browsers may require a user gesture before playing sound.
+ window.addEventListener("load",()=>music.play().then(paint).catch(()=>paint()));
+ // If autoplay is blocked, begin on the visitor's first interaction anywhere except the music toggle.
+ document.addEventListener("pointerdown",e=>{if(!button.contains(e.target)&&music.paused)music.play().then(paint).catch(()=>paint())},{once:true});
+ document.addEventListener("keydown",e=>{if(!button.contains(e.target)&&music.paused)music.play().then(paint).catch(()=>paint())},{once:true});
+})();
+</script>
+</body>
 </html>

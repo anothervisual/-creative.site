@@ -1,2176 +1,414 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Another Visual — Photography, Videography & Drone Production">
-    <meta name="theme-color" content="#FAFAF8">
-    <title>Another Visual — Photography & Videography Studio</title>
-
-    <!-- Preconnect Fonts: Plus Jakarta Sans & Space Grotesk -->
-    <link rel="preconnect" href="https://drive.google.com">
-    <link rel="preconnect" href="https://lh3.googleusercontent.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-
-    <style>
-        /* =========================================================
-           1. DESIGN SYSTEM & HARMONIOUS COLOR PALETTE
-        ========================================================= */
-        :root {
-            --bg-main: #FAFAF8;          /* Ultra clean warm alabaster */
-            --bg-card: #FFFFFF;          /* Pure paper white */
-            --bg-subtle: #F2EFE9;        /* Soft neutral sand */
-            --bg-dark: #111110;          /* Deep rich charcoal ink */
-            --text-main: #161615;        /* Crisp primary ink */
-            --text-muted: #66645F;       /* Readable secondary gray */
-            --accent: #C59B62;           /* Refined warm champagne gold */
-            --accent-soft: #F9F3EC;      /* Soft accent tint */
-            --border-light: rgba(22, 22, 21, 0.08);
-            --border-strong: rgba(22, 22, 21, 0.18);
-            --radius-xl: 24px;
-            --radius-lg: 16px;
-            --radius-md: 12px;
-            --radius-pill: 9999px;
-            --container: 1140px;
-            --font-display: 'Space Grotesk', -apple-system, sans-serif;
-            --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
-            --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
-            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        /* =========================================================
-           2. UNIVERSAL RESET & PERFORMANCE BASE
-        ========================================================= */
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 90px;
-            -webkit-font-smoothing: antialiased;
-            text-rendering: optimizeLegibility;
-        }
-
-        body {
-            font-family: var(--font-body);
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            line-height: 1.7;
-            overflow-x: hidden;
-        }
-
-        body.no-scroll {
-            overflow: hidden;
-        }
-
-        img {
-            max-width: 100%;
-            display: block;
-            height: auto;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        button {
-            font: inherit;
-            border: none;
-            background: none;
-        }
-
-        #deviceInfo { display: none; }
-
-        /* =========================================================
-           3. INSTANT SKELETON SHIMMER (FAST LOADING FEEL)
-        ========================================================= */
-        @keyframes shimmerAnim {
-            0% { background-position: -200% 0; }
-            100% { background-position: 200% 0; }
-        }
-
-        .skeleton-box {
-            background-color: #EAE5DD;
-            background-image: linear-gradient(
-                90deg,
-                #EAE5DD 25%,
-                #F5F2EC 50%,
-                #EAE5DD 75%
-            );
-            background-size: 200% 100%;
-            animation: shimmerAnim 1.2s ease-in-out infinite;
-        }
-
-        .skeleton-box.loaded {
-            animation: none;
-            background-image: none;
-        }
-
-        .skeleton-box img {
-            opacity: 0;
-            transition: opacity 0.35s ease, transform 0.5s var(--ease-smooth);
-        }
-
-        .skeleton-box.loaded img {
-            opacity: 1;
-        }
-
-        /* =========================================================
-           4. MICRO-INTERACTIONS (TOUCH & CLICK FEEDBACK)
-        ========================================================= */
-        .btn-pill,
-        .filter-chip,
-        .pkg-btn,
-        .social-circle,
-        .menu-toggle,
-        .modal-action {
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-            transition:
-                transform 0.2s var(--ease-spring),
-                background-color 0.2s ease,
-                color 0.2s ease,
-                border-color 0.2s ease,
-                box-shadow 0.2s ease;
-        }
-
-        .btn-pill:active,
-        .filter-chip:active,
-        .pkg-btn:active,
-        .social-circle:active,
-        .menu-toggle:active,
-        .modal-action:active {
-            transform: scale(0.95) !important;
-        }
-
-        .ripple-effect {
-            position: absolute;
-            border-radius: 50%;
-            transform: scale(0);
-            animation: rippleAnim 0.5s ease-out;
-            background: rgba(255, 255, 255, 0.4);
-            pointer-events: none;
-        }
-
-        .btn-light .ripple-effect,
-        .filter-chip:not(.active) .ripple-effect {
-            background: rgba(22, 22, 21, 0.15);
-        }
-
-        @keyframes rippleAnim {
-            to { transform: scale(4); opacity: 0; }
-        }
-
-        /* =========================================================
-           5. UNIFIED RESPONSIVE NAVIGATION (MOBILE & PC IDENTICAL)
-        ========================================================= */
-        .nav-wrapper {
-            position: sticky;
-            top: 16px;
-            z-index: 1000;
-            padding: 0 16px;
-            pointer-events: none;
-        }
-
-        .navbar {
-            pointer-events: auto;
-            max-width: var(--container);
-            margin: 0 auto;
-            height: 68px;
-            padding: 0 24px;
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--border-light);
-            border-radius: var(--radius-pill);
-            box-shadow: 0 8px 30px rgba(22, 22, 21, 0.06);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .brand-logo {
-            font-family: var(--font-display);
-            font-size: 17px;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .brand-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--accent);
-        }
-
-        .nav-list {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            list-style: none;
-        }
-
-        .nav-list a {
-            padding: 8px 14px;
-            border-radius: var(--radius-pill);
-            font-size: 13.5px;
-            font-weight: 600;
-            color: var(--text-muted);
-            transition: all 0.2s ease;
-        }
-
-        .nav-list a:hover {
-            color: var(--text-main);
-            background: var(--bg-subtle);
-        }
-
-        .nav-list a.active {
-            background: var(--bg-dark);
-            color: #FFFFFF;
-        }
-
-        .nav-btn-action {
-            padding: 9px 18px;
-            border-radius: var(--radius-pill);
-            background: var(--accent);
-            color: #FFFFFF;
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        .nav-btn-action:hover {
-            background: #B2874E;
-        }
-
-        .menu-toggle {
-            display: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: var(--bg-subtle);
-            color: var(--text-main);
-            font-size: 18px;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* =========================================================
-           6. UNIFIED HERO SECTION (CLEAN & SYMMETRIC)
-        ========================================================= */
-        .hero-section {
-            max-width: var(--container);
-            margin: 0 auto;
-            padding: 64px 20px 80px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .hero-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 16px;
-            border-radius: var(--radius-pill);
-            background: var(--accent-soft);
-            color: var(--accent);
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            margin-bottom: 24px;
-        }
-
-        .hero-section h1 {
-            font-family: var(--font-display);
-            font-size: clamp(40px, 7vw, 76px);
-            font-weight: 700;
-            line-height: 1.05;
-            letter-spacing: -0.03em;
-            color: var(--text-main);
-            margin-bottom: 20px;
-            max-width: 850px;
-        }
-
-        .hero-section h1 span {
-            color: var(--accent);
-        }
-
-        .hero-section p {
-            max-width: 540px;
-            font-size: 16.5px;
-            color: var(--text-muted);
-            margin-bottom: 36px;
-        }
-
-        .hero-actions {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .btn-pill {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            height: 48px;
-            padding: 0 28px;
-            border-radius: var(--radius-pill);
-            font-size: 14px;
-            font-weight: 700;
-        }
-
-        .btn-dark {
-            background: var(--bg-dark);
-            color: #FFFFFF;
-            box-shadow: 0 10px 24px rgba(17, 17, 16, 0.2);
-        }
-
-        .btn-dark:hover {
-            transform: translateY(-2px);
-        }
-
-        .btn-light {
-            background: var(--bg-card);
-            color: var(--text-main);
-            border: 1px solid var(--border-strong);
-        }
-
-        .btn-light:hover {
-            background: var(--bg-subtle);
-            transform: translateY(-2px);
-        }
-
-        /* =========================================================
-           7. SECTION STRUCTURE & CLEAR TYPOGRAPHY
-        ========================================================= */
-        .content-section {
-            max-width: var(--container);
-            margin: 0 auto;
-            padding: 80px 20px;
-            border-top: 1px solid var(--border-light);
-        }
-
-        .sec-header {
-            margin-bottom: 40px;
-        }
-
-        .sec-eyebrow {
-            display: inline-block;
-            font-size: 11.5px;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 8px;
-        }
-
-        .sec-header h2 {
-            font-family: var(--font-display);
-            font-size: clamp(28px, 4vw, 42px);
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            line-height: 1.15;
-            color: var(--text-main);
-        }
-
-        .sec-header p {
-            max-width: 500px;
-            color: var(--text-muted);
-            font-size: 15px;
-            margin-top: 10px;
-        }
-
-        /* =========================================================
-           8. FILOSOFI (CLEAN GRID CARDS)
-        ========================================================= */
-        .filosofi-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-
-        .filosofi-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-light);
-            border-radius: var(--radius-xl);
-            padding: 36px;
-            transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s ease;
-        }
-
-        .filosofi-box:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 16px 36px rgba(22, 22, 21, 0.08);
-        }
-
-        .filosofi-num {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: var(--accent-soft);
-            color: var(--accent);
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 24px;
-        }
-
-        .filosofi-box h3 {
-            font-family: var(--font-display);
-            font-size: 22px;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-
-        .filosofi-box p {
-            color: var(--text-muted);
-            font-size: 15px;
-        }
-
-        /* =========================================================
-           9. PORTFOLIO (ALL PHOTOS UNLOCKED & FAST STREAM)
-        ========================================================= */
-        .filter-nav {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 32px;
-        }
-
-        .filter-chip {
-            padding: 9px 18px;
-            border-radius: var(--radius-pill);
-            background: var(--bg-card);
-            border: 1px solid var(--border-light);
-            color: var(--text-muted);
-            font-size: 13.5px;
-            font-weight: 600;
-        }
-
-        .filter-chip:hover {
-            color: var(--text-main);
-            border-color: var(--border-strong);
-        }
-
-        .filter-chip.active {
-            background: var(--bg-dark);
-            color: #FFFFFF;
-            border-color: var(--bg-dark);
-        }
-
-        .portfolio-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .portfolio-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-light);
-            border-radius: var(--radius-lg);
-            padding: 12px;
-            cursor: pointer;
-            transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s ease;
-        }
-
-        .portfolio-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(22, 22, 21, 0.1);
-        }
-
-        .portfolio-thumb {
-            position: relative;
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            aspect-ratio: 4 / 4.5;
-        }
-
-        .portfolio-thumb img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            user-select: none;
-            -webkit-user-drag: none;
-        }
-
-        .portfolio-card:hover .portfolio-thumb img {
-            transform: scale(1.04);
-        }
-
-        .portfolio-badge {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            padding: 4px 10px;
-            border-radius: var(--radius-pill);
-            background: rgba(17, 17, 16, 0.75);
-            backdrop-filter: blur(6px);
-            color: #FFFFFF;
-            font-size: 11px;
-            font-weight: 600;
-        }
-
-        .portfolio-info {
-            padding: 14px 6px 4px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .portfolio-info h3 {
-            font-family: var(--font-display);
-            font-size: 17px;
-            font-weight: 700;
-        }
-
-        .portfolio-info span {
-            font-size: 12.5px;
-            color: var(--text-muted);
-        }
-
-        .video-play-btn {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 54px;
-            height: 54px;
-            border-radius: 50%;
-            background: rgba(17, 17, 16, 0.78);
-            backdrop-filter: blur(6px);
-            color: #FFFFFF;
-            font-size: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding-left: 3px;
-            transition: transform 0.25s var(--ease-spring), background-color 0.2s ease;
-        }
-
-        .portfolio-card:hover .video-play-btn {
-            transform: translate(-50%, -50%) scale(1.1);
-            background: var(--accent);
-        }
-
-        .slider-native-video, .slider-video {
-            width: min(960px, calc(100vw - 120px));
-            height: min(540px, 75vh);
-            border: none;
-            border-radius: var(--radius-md);
-            background: #000000;
-            display: none;
-        }
-
-        .portfolio-card.hidden {
-            display: none;
-        }
-
-        /* =========================================================
-           10. PRICELIST & PACKAGES (UNIFORM 3-COLUMN STACK)
-        ========================================================= */
-        .price-tabs {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-            margin-bottom: 32px;
-            background: var(--bg-subtle);
-            padding: 6px;
-            border-radius: var(--radius-pill);
-            width: fit-content;
-            max-width: 100%;
-        }
-
-        .price-tab {
-            padding: 9px 18px;
-            border-radius: var(--radius-pill);
-            font-size: 13.5px;
-            font-weight: 600;
-            color: var(--text-muted);
-            cursor: pointer;
-        }
-
-        .price-tab:hover {
-            color: var(--text-main);
-        }
-
-        .price-tab.active {
-            background: var(--bg-card);
-            color: var(--text-main);
-            box-shadow: 0 2px 8px rgba(22, 22, 21, 0.06);
-        }
-
-        .price-panel {
-            display: none;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .price-panel.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .pkg-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .pkg-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-light);
-            border-radius: var(--radius-xl);
-            padding: 32px;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s ease;
-        }
-
-        .pkg-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(22, 22, 21, 0.08);
-        }
-
-        .pkg-card.featured {
-            background: var(--bg-dark);
-            color: #FFFFFF;
-            border-color: var(--bg-dark);
-        }
-
-        .pkg-label {
-            display: inline-block;
-            width: fit-content;
-            padding: 4px 10px;
-            border-radius: var(--radius-pill);
-            background: var(--bg-subtle);
-            color: var(--text-muted);
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin-bottom: 14px;
-        }
-
-        .pkg-card.featured .pkg-label {
-            background: rgba(197, 155, 98, 0.22);
-            color: #E2BC8B;
-        }
-
-        .pkg-card h3 {
-            font-family: var(--font-display);
-            font-size: 22px;
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
-
-        .pkg-price {
-            font-family: var(--font-display);
-            font-size: 30px;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 20px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--border-light);
-        }
-
-        .pkg-card.featured .pkg-price {
-            border-bottom-color: rgba(255, 255, 255, 0.12);
-        }
-
-        .pkg-features {
-            flex: 1;
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
-        .pkg-card.featured .pkg-features {
-            color: rgba(255, 255, 255, 0.8);
-        }
-
-        .pkg-features li {
-            position: relative;
-            padding-left: 20px;
-        }
-
-        .pkg-features li::before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: var(--accent);
-            font-weight: 700;
-        }
-
-        .pkg-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 46px;
-            margin-top: 24px;
-            border-radius: var(--radius-pill);
-            font-size: 13.5px;
-            font-weight: 700;
-            background: var(--bg-subtle);
-            color: var(--text-main);
-        }
-
-        .pkg-btn:hover {
-            background: var(--bg-dark);
-            color: #FFFFFF;
-        }
-
-        .pkg-card.featured .pkg-btn {
-            background: var(--accent);
-            color: #FFFFFF;
-        }
-
-        .pkg-card.featured .pkg-btn:hover {
-            background: #B2874E;
-        }
-
-        .terms-card {
-            margin-top: 40px;
-            padding: 32px;
-            background: var(--bg-subtle);
-            border-radius: var(--radius-xl);
-        }
-
-        .terms-card h3 {
-            font-family: var(--font-display);
-            font-size: 19px;
-            font-weight: 700;
-            margin-bottom: 14px;
-        }
-
-        .terms-card ol {
-            padding-left: 18px;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px 24px;
-            font-size: 13.5px;
-            color: var(--text-muted);
-        }
-
-        /* =========================================================
-           11. TENTANG KAMI (FOUNDER NOTE WITHOUT PHOTO)
-        ========================================================= */
-        .about-container {
-            background: var(--bg-card);
-            border: 1px solid var(--border-light);
-            border-radius: var(--radius-xl);
-            padding: 48px;
-            max-width: 860px;
-            margin: 0 auto;
-        }
-
-        .about-container h3 {
-            font-family: var(--font-display);
-            font-size: 28px;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 6px;
-        }
-
-        .about-role {
-            font-size: 14.5px;
-            font-weight: 600;
-            color: var(--accent);
-            margin-bottom: 24px;
-        }
-
-        .about-container p {
-            color: var(--text-muted);
-            font-size: 15px;
-            margin-bottom: 16px;
-        }
-
-        .about-sign {
-            margin-top: 32px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border-light);
-            font-weight: 700;
-            font-size: 15px;
-        }
-
-        .about-sign span {
-            display: block;
-            font-weight: 400;
-            color: var(--text-muted);
-            font-size: 13px;
-        }
-
-        /* =========================================================
-           12. KONTAK & FOOTER
-        ========================================================= */
-        .contact-box {
-            background: var(--bg-dark);
-            color: #FFFFFF;
-            border-radius: var(--radius-xl);
-            padding: 56px 40px;
-        }
-
-        .contact-box h2 {
-            font-family: var(--font-display);
-            font-size: clamp(30px, 4.5vw, 48px);
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            margin-bottom: 36px;
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-        }
-
-        .contact-item {
-            padding: 24px;
-            border-radius: var(--radius-lg);
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: transform 0.25s ease, background 0.25s ease;
-        }
-
-        .contact-item:hover {
-            transform: translateY(-3px);
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .contact-item small {
-            display: block;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: #E2BC8B;
-            margin-bottom: 6px;
-            font-weight: 700;
-        }
-
-        .contact-item h4 {
-            font-family: var(--font-display);
-            font-size: 18px;
-            margin-bottom: 4px;
-        }
-
-        .contact-item span {
-            font-size: 13.5px;
-            color: rgba(255, 255, 255, 0.7);
-            word-break: break-word;
-        }
-
-        footer {
-            max-width: var(--container);
-            margin: 0 auto;
-            padding: 40px 20px 60px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 16px;
-            color: var(--text-muted);
-            font-size: 13.5px;
-        }
-
-        .social-row {
-            display: flex;
-            gap: 8px;
-        }
-
-        .social-circle {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: var(--bg-card);
-            border: 1px solid var(--border-light);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-main);
-        }
-
-        .social-circle:hover {
-            background: var(--bg-dark);
-            color: #FFFFFF;
-        }
-
-        .social-circle svg {
-            width: 17px;
-            height: 17px;
-            fill: currentColor;
-        }
-
-        /* =========================================================
-           13. LIGHTBOX MODAL (ALL PHOTOS UNLOCKED & INSTANT)
-        ========================================================= */
-        .slider-modal {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            background: rgba(17, 17, 16, 0.95);
-            backdrop-filter: blur(14px);
-        }
-
-        .slider-modal.active {
-            display: flex;
-        }
-
-        .slider-content {
-            position: relative;
-            width: min(1080px, 100%);
-            height: min(88vh, 780px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .slider-img-wrap {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: var(--radius-md);
-            min-width: 240px;
-            min-height: 180px;
-        }
-
-        .slider-img {
-            max-width: calc(100vw - 120px);
-            max-height: 80vh;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            border-radius: var(--radius-md);
-            user-select: none;
-            -webkit-user-drag: none;
-        }
-
-        .modal-action {
-            position: absolute;
-            z-index: 5;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            color: #FFFFFF;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-        }
-
-        .modal-action:hover {
-            background: #FFFFFF;
-            color: var(--bg-dark);
-        }
-
-        .slider-close { top: 4px; right: 4px; }
-        .slider-prev { left: 4px; }
-        .slider-next { right: 4px; }
-
-        .slider-title {
-            position: absolute;
-            top: 10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 70%;
-            text-align: center;
-            color: #FFFFFF;
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: 14.5px;
-        }
-
-        .slider-counter {
-            position: absolute;
-            bottom: 4px;
-            left: 50%;
-            transform: translateX(-50%);
-            padding: 5px 12px;
-            border-radius: var(--radius-pill);
-            background: rgba(255, 255, 255, 0.15);
-            color: #FFFFFF;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        /* =========================================================
-           14. UNIFIED MOBILE & DESKTOP HARMONY (RESPONSIVE)
-        ========================================================= */
-        @media (max-width: 900px) {
-            .nav-btn-action { display: none; }
-            .menu-toggle { display: flex; }
-
-            .nav-list {
-                position: absolute;
-                top: 76px;
-                left: 16px;
-                right: 16px;
-                display: none;
-                flex-direction: column;
-                align-items: stretch;
-                padding: 12px;
-                background: var(--bg-card);
-                border: 1px solid var(--border-light);
-                border-radius: var(--radius-lg);
-                box-shadow: 0 20px 40px rgba(22, 22, 21, 0.12);
-            }
-
-            .nav-list.show { display: flex; }
-
-            .filosofi-grid,
-            .portfolio-grid,
-            .pkg-grid,
-            .contact-grid,
-            .terms-card ol {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-section {
-                padding: 40px 16px 60px;
-            }
-
-            .content-section {
-                padding: 60px 16px;
-            }
-
-            .contact-box {
-                padding: 40px 20px;
-            }
-
-            .about-container {
-                padding: 28px;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .nav-wrapper { top: 10px; padding: 0 10px; }
-            .navbar { height: 60px; padding: 0 16px; }
-            .hero-actions { flex-direction: column; width: 100%; }
-            .hero-actions .btn-pill { width: 100%; }
-
-            .price-tabs {
-                width: 100%;
-                overflow-x: auto;
-                flex-wrap: nowrap;
-                scrollbar-width: none;
-            }
-            .price-tabs::-webkit-scrollbar { display: none; }
-            .price-tab { flex: 0 0 auto; }
-
-            .slider-img { max-width: 94vw; max-height: 74vh; }
-            .modal-action { width: 38px; height: 38px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Another Visual — Photography, Videography & Drone Production">
+<meta name="theme-color" content="#0F0E0C">
+<title>Home — Another Visual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#0F0E0C; --bg2:#171512; --cream:#FAF6EF; --cream2:#F2EDE3; --card:#FFFFFF;
+--ink:#161513; --muted:#6B675F; --gold:#C59B62; --gold2:#E2BC8B; --gold-soft:#F9F1E6;
+--line:rgba(22,22,21,.09); --line-w:rgba(255,255,255,.12);
+--r-xl:28px; --r-lg:20px; --r-md:14px; --pill:9999px; --max:1160px;
+--font-d:'Space Grotesk',sans-serif; --font-b:'Plus Jakarta Sans',sans-serif; --font-s:'Playfair Display',serif;
+--ease:cubic-bezier(.16,1,.3,1); --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font-b);background:var(--bg);color:var(--cream);line-height:1.7;overflow-x:hidden}
+body.no-scroll{overflow:hidden}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;border:none;background:none;color:inherit}
+::selection{background:var(--gold);color:#fff}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#111}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:99px}
+
+/* ===== 3D BACKGROUND ===== */
+.bg3d{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(900px 600px at 15% -5%,rgba(197,155,98,.22),transparent 60%),radial-gradient(800px 500px at 90% 10%,rgba(197,155,98,.12),transparent 60%),var(--bg)}
+.bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%)}
+.orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;animation:floaty 9s ease-in-out infinite}
+.orb1{width:340px;height:340px;left:-90px;top:120px;background:radial-gradient(circle at 30% 30%,#E2BC8B,#C59B62 55%,transparent 72%)}
+.orb2{width:220px;height:220px;right:4%;top:520px;background:radial-gradient(circle at 30% 30%,#fff3dd,#C59B62 60%,transparent 75%);animation-delay:-3s}
+.orb3{width:140px;height:140px;left:42%;top:980px;background:radial-gradient(circle at 30% 30%,#E2BC8B,#8a6a3a 60%,transparent 75%);animation-delay:-5s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-28px) rotate(8deg)}}
+.ring3d{position:absolute;width:520px;height:520px;border:1px solid rgba(226,188,139,.25);border-radius:50%;right:-120px;top:-80px;animation:spin 26s linear infinite}
+.ring3d::before{content:"";position:absolute;inset:42px;border:1px dashed rgba(226,188,139,.3);border-radius:50%}
+.ring3d::after{content:"";position:absolute;width:14px;height:14px;background:var(--gold);border-radius:50%;top:18px;left:50%;box-shadow:0 0 24px var(--gold)}
+@keyframes spin{to{transform:rotate(360deg)}}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:2000}
+
+/* ===== NAV ===== */
+.nav-wrap{position:sticky;top:14px;z-index:1000;padding:0 16px;perspective:900px}
+.navbar{max-width:var(--max);margin:0 auto;height:66px;padding:0 12px 0 22px;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.6);border-radius:var(--pill);box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 1px 0 #fff;display:flex;align-items:center;justify-content:space-between;color:var(--ink);transform-style:preserve-3d}
+.brand{font-family:var(--font-d);font-weight:700;font-size:17px;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px var(--gold-soft);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.nav-list{display:flex;gap:4px;list-style:none}
+.nav-list a{padding:8px 13px;border-radius:var(--pill);font-size:13px;font-weight:700;color:var(--muted);transition:.25s}
+.nav-list a:hover{color:var(--ink);background:var(--cream2)}
+.nav-list a.active{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 26px;border-radius:var(--pill);font-size:14px;font-weight:800;cursor:pointer;position:relative;overflow:hidden;transition:transform .25s var(--spring),box-shadow .25s,background .25s;user-select:none;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.95)!important}
+.btn-gold{background:linear-gradient(135deg,#D9B07C,var(--gold));color:#fff;box-shadow:0 12px 26px rgba(197,155,98,.4)}
+.btn-gold:hover{transform:translateY(-3px) rotateX(6deg);box-shadow:0 18px 34px rgba(197,155,98,.5)}
+.btn-dark{background:var(--ink);color:#fff;box-shadow:0 12px 26px rgba(0,0,0,.25)}
+.btn-dark:hover{transform:translateY(-3px)}
+.btn-ghost{background:rgba(255,255,255,.08);color:var(--cream);border:1px solid var(--line-w);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(255,255,255,.16);transform:translateY(-3px)}
+.btn-light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-light:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(0,0,0,.12)}
+.nav-cta{height:42px;padding:0 20px;font-size:13px}
+.menu-toggle{display:none;width:42px;height:42px;border-radius:50%;background:var(--cream2);align-items:center;justify-content:center;font-size:18px;cursor:pointer}
+.ripple{position:absolute;border-radius:50%;transform:scale(0);animation:rip .55s ease-out;background:rgba(255,255,255,.45);pointer-events:none}
+.btn-light .ripple,.filter-chip:not(.active) .ripple{background:rgba(22,22,21,.14)}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+
+/* ===== HERO 3D ===== */
+.hero{max-width:var(--max);margin:0 auto;padding:72px 20px 30px;text-align:center;position:relative;perspective:1200px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:var(--pill);background:rgba(197,155,98,.16);border:1px solid rgba(226,188,139,.35);color:var(--gold2);font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;animation:floaty 5s ease-in-out infinite}
+.hero h1{font-family:var(--font-d);font-size:clamp(44px,8vw,88px);line-height:.98;letter-spacing:-.04em;font-weight:700;margin:26px auto 20px;max-width:920px;transform-style:preserve-3d}
+.hero h1 .grad{background:linear-gradient(100deg,#fff 10%,var(--gold2) 45%,var(--gold) 70%,#fff 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:220% center}}
+.hero p{max-width:560px;margin:0 auto 34px;color:rgba(250,246,239,.68);font-size:16.5px}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.06);border:1px solid var(--line-w);backdrop-filter:blur(12px);border-radius:var(--r-lg);padding:16px 22px;min-width:150px;transform-style:preserve-3d;transition:.3s}
+.stat:hover{transform:translateY(-6px) rotateX(8deg);border-color:rgba(226,188,139,.5)}
+.stat b{font-family:var(--font-d);font-size:26px;display:block;color:var(--gold2)}
+.stat span{font-size:12px;color:rgba(250,246,239,.6);font-weight:600}
+.float-card{border-radius:var(--r-xl);overflow:hidden;border:1px solid var(--line-w);box-shadow:0 30px 60px rgba(0,0,0,.5);transform-style:preserve-3d;transition:transform .4s var(--ease);background:#222}
+.float-card img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.float-card.main{aspect-ratio:4/4.6;transform:translateZ(30px)}
+.float-card.side{aspect-ratio:4/5.2;opacity:.92}
+.float-card:hover{transform:rotateY(0) translateZ(40px) scale(1.02)!important}
+.fc-label{position:absolute;left:14px;bottom:14px;background:rgba(15,14,12,.78);backdrop-filter:blur(8px);padding:8px 14px;border-radius:var(--pill);font-size:12px;font-weight:700;color:#fff}
+.float-card{position:relative}
+.marquee{margin-top:54px;border-top:1px solid var(--line-w);border-bottom:1px solid var(--line-w);padding:16px 0;overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-flex;gap:36px;animation:mq 22s linear infinite;font-family:var(--font-d);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:rgba(250,246,239,.55)}
+.marquee-track span b{color:var(--gold2)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ===== SECTIONS ===== */
+.section{max-width:var(--max);margin:0 auto;padding:88px 20px}
+.section.light{background:var(--cream);color:var(--ink);border-radius:36px;margin-top:28px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.eyebrow{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.section.light .eyebrow{color:#A87F45}
+.sec-head{margin-bottom:42px}
+.sec-head h2{font-family:var(--font-d);font-size:clamp(30px,4.5vw,48px);line-height:1.08;letter-spacing:-.03em}
+.sec-head p{max-width:520px;color:var(--muted);margin-top:12px}
+.section:not(.light) .sec-head p{color:rgba(250,246,239,.62)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== FILOSOFI — FAMOUS QUOTES ===== */
+.quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;perspective:1000px}
+.quote-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);padding:32px 28px;position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .35s var(--ease),box-shadow .35s;box-shadow:0 10px 30px rgba(22,22,21,.05)}
+.quote-card::before{content:"“";position:absolute;right:14px;top:-18px;font-family:var(--font-s);font-size:120px;color:var(--gold-soft);line-height:1}
+.quote-card:hover{transform:translateY(-8px) rotateX(5deg) rotateY(-3deg);box-shadow:0 26px 50px rgba(22,22,21,.13)}
+.quote-card blockquote{font-family:var(--font-s);font-style:italic;font-size:18px;line-height:1.55;color:var(--ink);position:relative;z-index:1}
+.quote-who{margin-top:22px;display:flex;align-items:center;gap:12px}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:700;font-size:15px;box-shadow:0 8px 18px rgba(197,155,98,.4)}
+.quote-who b{font-family:var(--font-d);font-size:15px;display:block}
+.quote-who span{font-size:12px;color:var(--muted);font-weight:600}
+.quote-tag{position:absolute;top:18px;left:18px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--gold-soft);color:#A87F45;padding:5px 10px;border-radius:var(--pill)}
+
+/* ===== PORTFOLIO FOLDERS ===== */
+.folder-toggle{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.folder-btn{padding:13px 24px;border-radius:var(--pill);font-weight:800;font-size:14px;cursor:pointer;border:1px solid var(--line-w);background:rgba(255,255,255,.06);color:var(--cream);transition:.25s;position:relative;overflow:hidden}
+.folder-btn.active{background:linear-gradient(135deg,#D9B07C,var(--gold));color:#fff;border-color:transparent;box-shadow:0 12px 26px rgba(197,155,98,.4)}
+.folder-btn:hover{transform:translateY(-2px)}
+.folder-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;perspective:1000px}
+.folder-card{background:linear-gradient(160deg,#221F1A,#171512);border:1px solid var(--line-w);border-radius:var(--r-xl);overflow:hidden;cursor:pointer;transform-style:preserve-3d;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.folder-card:hover{transform:translateY(-8px) rotateX(4deg);border-color:rgba(226,188,139,.55);box-shadow:0 28px 54px rgba(0,0,0,.5)}
+.folder-cover{position:relative;aspect-ratio:4/3.4;overflow:hidden}
+.folder-cover img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.folder-card:hover .folder-cover img{transform:scale(1.08)}
+.folder-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(15,14,12,.85),transparent 55%)}
+.folder-tab{position:absolute;top:0;left:18px;background:var(--gold);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:0 0 12px 12px;z-index:2}
+.folder-count{position:absolute;top:12px;right:12px;z-index:2;background:rgba(255,255,255,.92);color:var(--ink);font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:var(--pill)}
+.folder-info{padding:20px 20px 22px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.folder-info h3{font-family:var(--font-d);font-size:19px;line-height:1.2}
+.folder-info span{font-size:12.5px;color:rgba(250,246,239,.6);font-weight:600}
+.open-arrow{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:rgba(197,155,98,.2);border:1px solid rgba(226,188,139,.4);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--gold2);transition:.3s}
+.folder-card:hover .open-arrow{background:var(--gold);color:#fff;transform:rotate(-45deg)}
+/* Gallery inside folder */
+.gallery-view{display:none;margin-top:28px;background:rgba(255,255,255,.05);border:1px solid var(--line-w);border-radius:var(--r-xl);padding:24px;animation:fadeIn .4s ease}
+.gallery-view.show{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.gallery-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.gallery-head h3{font-family:var(--font-d);font-size:22px}
+.gallery-head p{font-size:13px;color:rgba(250,246,239,.6)}
+.back-btn{padding:9px 18px;border-radius:var(--pill);background:rgba(255,255,255,.1);border:1px solid var(--line-w);font-size:13px;font-weight:700;cursor:pointer;transition:.25s}
+.back-btn:hover{background:var(--gold);color:#fff}
+.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.photo-item{border-radius:var(--r-md);overflow:hidden;cursor:pointer;aspect-ratio:1/1.1;background:#222;position:relative}
+.photo-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.photo-item:hover img{transform:scale(1.08)}
+.photo-item::after{content:"🔍 Lihat";position:absolute;left:50%;bottom:10px;transform:translateX(-50%) translateY(8px);background:rgba(15,14,12,.8);color:#fff;font-size:11px;font-weight:700;padding:5px 12px;border-radius:var(--pill);opacity:0;transition:.3s}
+.photo-item:hover::after{opacity:1;transform:translateX(-50%)}
+/* Video */
+.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.video-card{background:linear-gradient(160deg,#221F1A,#171512);border:1px solid var(--line-w);border-radius:var(--r-xl);overflow:hidden;cursor:pointer;transition:.35s;transform-style:preserve-3d}
+.video-card:hover{transform:translateY(-8px);border-color:rgba(226,188,139,.55);box-shadow:0 26px 50px rgba(0,0,0,.5)}
+.video-thumb{position:relative;aspect-ratio:16/10;overflow:hidden}
+.video-thumb img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.play-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;background:rgba(197,155,98,.92);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;padding-left:4px;box-shadow:0 12px 30px rgba(0,0,0,.45);transition:.3s var(--spring)}
+.video-card:hover .play-btn{transform:translate(-50%,-50%) scale(1.15)}
+.video-info{padding:18px 20px}
+.video-info h3{font-family:var(--font-d);font-size:16.5px;line-height:1.3}
+.video-info span{font-size:12px;color:var(--gold2);font-weight:700}
+
+/* ===== PRICELIST ===== */
+.price-tabs{display:flex;gap:6px;flex-wrap:wrap;background:var(--cream2);padding:6px;border-radius:var(--pill);width:fit-content;max-width:100%;margin-bottom:32px}
+.price-tab{padding:10px 18px;border-radius:var(--pill);font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer;transition:.25s}
+.price-tab.active{background:#fff;color:var(--ink);box-shadow:0 4px 14px rgba(22,22,21,.1)}
+.price-panel{display:none;animation:fadeIn .35s ease}
+.price-panel.active{display:block}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;perspective:1000px}
+.pkg-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);padding:32px;display:flex;flex-direction:column;transform-style:preserve-3d;transition:transform .35s var(--ease),box-shadow .35s}
+.pkg-card:hover{transform:translateY(-8px) rotateX(4deg);box-shadow:0 26px 50px rgba(22,22,21,.13)}
+.pkg-card.featured{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-10px) scale(1.02);box-shadow:0 30px 60px rgba(22,22,21,.3)}
+.pkg-card.featured:hover{transform:translateY(-14px) scale(1.02)}
+.pkg-label{display:inline-block;width:fit-content;padding:5px 12px;border-radius:var(--pill);background:var(--cream2);color:var(--muted);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+.pkg-card.featured .pkg-label{background:rgba(197,155,98,.25);color:var(--gold2)}
+.pkg-card h3{font-family:var(--font-d);font-size:23px;margin-bottom:4px}
+.pkg-price{font-family:var(--font-d);font-size:30px;font-weight:700;letter-spacing:-.02em;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.pkg-card.featured .pkg-price{border-color:rgba(255,255,255,.14)}
+.pkg-features{flex:1;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--muted)}
+.pkg-card.featured .pkg-features{color:rgba(255,255,255,.82)}
+.pkg-features li{position:relative;padding-left:22px}
+.pkg-features li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+.pkg-btn{display:flex;align-items:center;justify-content:center;height:48px;margin-top:26px;border-radius:var(--pill);font-size:13.5px;font-weight:800;background:var(--cream2);color:var(--ink);cursor:pointer;transition:.25s;position:relative;overflow:hidden}
+.pkg-btn:hover{background:var(--ink);color:#fff}
+.pkg-card.featured .pkg-btn{background:linear-gradient(135deg,#D9B07C,var(--gold));color:#fff}
+.pkg-card.featured .pkg-btn:hover{filter:brightness(1.08)}
+.terms{margin-top:36px;padding:32px;background:#fff;border:1px solid var(--line);border-radius:var(--r-xl)}
+.terms h3{font-family:var(--font-d);font-size:19px;margin-bottom:14px}
+.terms ol{padding-left:18px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px 26px;font-size:13.5px;color:var(--muted)}
+
+/* ===== TENTANG ===== */
+.about-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:stretch}
+.about-main{background:rgba(255,255,255,.05);border:1px solid var(--line-w);border-radius:var(--r-xl);padding:44px;backdrop-filter:blur(10px)}
+.about-main h3{font-family:var(--font-d);font-size:30px;letter-spacing:-.02em;margin-bottom:6px}
+.about-role{color:var(--gold2);font-weight:700;font-size:14.5px;margin-bottom:22px}
+.about-main p{color:rgba(250,246,239,.68);font-size:15px;margin-bottom:16px}
+.about-sign{margin-top:28px;padding-top:20px;border-top:1px solid var(--line-w);font-weight:800}
+.about-sign span{display:block;font-weight:500;color:rgba(250,246,239,.55);font-size:13px}
+.team-stack{display:flex;flex-direction:column;gap:20px}
+.person-card{background:linear-gradient(150deg,#2A251E,#171512);border:1px solid var(--line-w);border-radius:var(--r-xl);padding:28px;flex:1;transform-style:preserve-3d;transition:.35s}
+.person-card:hover{transform:translateY(-6px) rotateX(4deg);border-color:rgba(226,188,139,.5)}
+.person-card .avatar{width:58px;height:58px;font-size:20px;margin-bottom:16px}
+.person-card h4{font-family:var(--font-d);font-size:20px}
+.person-card small{color:var(--gold2);font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.person-card p{color:rgba(250,246,239,.62);font-size:13.5px;margin-top:10px}
+
+/* ===== KONTAK ===== */
+.contact-box{background:linear-gradient(150deg,#221F1A,#121110);border:1px solid var(--line-w);border-radius:32px;padding:56px 40px;position:relative;overflow:hidden}
+.contact-box::before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(197,155,98,.28),transparent 70%);right:-80px;top:-80px}
+.contact-box h2{font-family:var(--font-d);font-size:clamp(30px,4.5vw,48px);letter-spacing:-.03em;line-height:1.1;margin-bottom:34px;position:relative}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative}
+.contact-item{padding:26px;border-radius:var(--r-lg);background:rgba(255,255,255,.05);border:1px solid var(--line-w);transition:.3s;transform-style:preserve-3d}
+.contact-item:hover{transform:translateY(-5px);background:rgba(255,255,255,.1);border-color:rgba(226,188,139,.5)}
+.contact-item small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold2);font-weight:800;margin-bottom:8px}
+.contact-item h4{font-family:var(--font-d);font-size:19px;margin-bottom:4px}
+.contact-item span{font-size:13.5px;color:rgba(255,255,255,.68);word-break:break-word}
+.c-icon{width:44px;height:44px;border-radius:50%;background:rgba(197,155,98,.2);border:1px solid rgba(226,188,139,.4);display:flex;align-items:center;justify-content:center;margin-bottom:16px;color:var(--gold2)}
+.c-icon svg{width:20px;height:20px;fill:currentColor}
+
+/* ===== FOOTER ===== */
+footer{max-width:var(--max);margin:0 auto;padding:44px 20px 56px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;color:rgba(250,246,239,.6);font-size:13.5px}
+.social-row{display:flex;gap:10px}
+.social-circle{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid var(--line-w);display:flex;align-items:center;justify-content:center;color:var(--cream);cursor:pointer;transition:.3s var(--spring);position:relative;overflow:hidden}
+.social-circle:hover{background:var(--gold);color:#fff;transform:translateY(-4px) rotate(-8deg)}
+.social-circle svg{width:19px;height:19px;fill:currentColor}
+.foot-brand{font-family:var(--font-d);font-weight:700;color:var(--cream);font-size:16px}
+
+/* ===== MODAL ===== */
+.modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(10,9,8,.96);backdrop-filter:blur(14px)}
+.modal.active{display:flex}
+.modal-content{position:relative;width:min(1080px,100%);height:min(88vh,780px);display:flex;align-items:center;justify-content:center}
+.modal-title{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:72%;text-align:center;color:#fff;font-family:var(--font-d);font-weight:700;font-size:15px;z-index:5}
+.modal-img{max-width:calc(100vw - 120px);max-height:80vh;object-fit:contain;border-radius:var(--r-md)}
+.modal-video{width:min(960px,calc(100vw - 40px));height:min(540px,75vh);border:none;border-radius:var(--r-md);background:#000;display:none}
+.modal-action{position:absolute;z-index:6;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;transition:.25s}
+.modal-action:hover{background:#fff;color:#111}
+.m-close{top:4px;right:4px}.m-prev{left:4px}.m-next{right:4px}
+.modal-counter{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:var(--pill);background:rgba(255,255,255,.15);color:#fff;font-size:12px;font-weight:700}
+
+/* skeleton */
+.skeleton{background-color:#2A2721;background-image:linear-gradient(90deg,#2A2721 25%,#3A352C 50%,#2A2721 75%);background-size:200% 100%;animation:shim 1.2s infinite}
+.skeleton.loaded{animation:none;background-image:none}
+.skeleton img{opacity:0;transition:opacity .35s}
+.skeleton.loaded img{opacity:1}
+@keyframes shim{0%{background-position:-200% 0}100%{background-position:200% 0}}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:980px){
+.nav-list{position:absolute;top:76px;left:16px;right:16px;display:none;flex-direction:column;align-items:stretch;padding:12px;background:#fff;border-radius:var(--r-lg);box-shadow:0 24px 50px rgba(0,0,0,.3)}
+.nav-list.show{display:flex}
+.menu-toggle{display:flex}
+.nav-cta{display:none}
+.quote-grid,.folder-grid,.video-grid,.pkg-grid,.contact-grid{grid-template-columns:1fr 1fr}
+.about-wrap{grid-template-columns:1fr}
+.photo-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:600px){
+.hero{padding-top:44px}
+.hero-actions{flex-direction:column}
+.hero-actions .btn{width:100%}
+.quote-grid,.folder-grid,.video-grid,.pkg-grid,.contact-grid,.terms ol{grid-template-columns:1fr}
+.photo-grid{grid-template-columns:repeat(2,1fr)}
+.section{padding:60px 16px}
+.section.light{border-radius:24px}
+.about-main{padding:28px}
+.contact-box{padding:36px 22px}
+.price-tabs{width:100%;overflow-x:auto;flex-wrap:nowrap}
+.price-tab{flex:0 0 auto}
+.modal-img{max-width:94vw;max-height:74vh}
+}
+
+
+/* Home welcome & page cards */
+.home-welcome{max-width:700px;margin:20px auto 0;text-align:center;font-family:var(--font-s);font-size:clamp(17px,2.2vw,23px);line-height:1.5;font-weight:600;color:var(--gold2);text-wrap:balance}
+.hero>p{max-width:650px!important;margin:18px auto 0!important;line-height:1.8!important}
+.home-pages .sec-head p{max-width:590px}
+.home-page-grid{max-width:1000px;margin:0 auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.home-page-card{box-shadow:0 18px 44px rgba(0,0,0,.24);border-color:rgba(226,188,139,.2)}
+.home-page-card .folder-cover{aspect-ratio:16/9}
+.home-page-card .folder-cover::after{background:linear-gradient(0deg,rgba(12,11,10,.82),rgba(12,11,10,.05) 76%)}
+.home-page-card .folder-cover img{filter:saturate(.92);}
+.home-page-card:hover .folder-cover img{filter:saturate(1.08)}
+.home-cover-label{position:absolute;z-index:2;left:17px;bottom:15px;padding:7px 11px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(15,14,12,.42);backdrop-filter:blur(12px);color:#fff;font-size:10px;font-weight:800;letter-spacing:.16em}
+.home-page-card .folder-info{padding:21px 22px 23px}
+@media(max-width:600px){.home-page-grid{grid-template-columns:1fr;gap:16px}.home-welcome{padding:0 12px}}
+
+
+/* Home bespoke 3D hero illustration and welcoming introduction */
+.home-hero-visual{height:clamp(220px,34vw,360px);max-width:710px;margin:46px auto 10px;position:relative;display:grid;place-items:center;isolation:isolate;perspective:900px;overflow:hidden;border-radius:38px;background:radial-gradient(ellipse at 50% 50%,rgba(209,169,108,.14),rgba(19,18,16,.15) 42%,transparent 74%)}
+.hero-art-halo{position:absolute;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(217,183,126,.25),rgba(217,183,126,.03) 62%,transparent 72%);filter:blur(5px)}
+.hero-art-orbit{position:absolute;width:390px;height:150px;border:1px solid rgba(226,188,139,.3);border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 30px rgba(197,155,98,.06)}
+.orbit-b{width:330px;height:205px;transform:rotate(42deg);border-color:rgba(226,188,139,.16)}
+.hero-lens{width:178px;height:178px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#463b2c,#141311 70%);border:1px solid rgba(238,207,155,.72);box-shadow:0 24px 60px rgba(0,0,0,.48),inset 0 0 24px rgba(255,255,255,.08);transform:rotateX(9deg) rotateY(-12deg);animation:lensFloat 5s ease-in-out infinite}
+.lens-ring{width:138px;height:138px;border-radius:50%;display:grid;place-items:center;border:7px double rgba(217,183,126,.56);background:radial-gradient(circle at 36% 30%,#8b704a,#27231d 42%,#0a0b0d 76%);box-shadow:inset 0 0 28px #000,0 0 25px rgba(217,183,126,.13)}
+.lens-core{width:67px;height:67px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(239,213,168,.75);background:radial-gradient(circle at 35% 25%,#d6ba88,#332a20 63%,#111);color:#fff0d1;font-family:var(--font-d);font-weight:700;letter-spacing:.04em;box-shadow:0 0 22px rgba(217,183,126,.22)}
+.hero-art-chip{position:absolute;z-index:2;padding:9px 14px;border-radius:999px;border:1px solid rgba(226,188,139,.32);background:rgba(18,17,15,.68);backdrop-filter:blur(12px);font-size:10px;font-weight:800;letter-spacing:.16em;color:#eddbbb;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.chip-one{top:22%;left:12%}.chip-two{bottom:19%;right:13%}
+.hero-art-spark{position:absolute;color:#e8c78e;text-shadow:0 0 20px rgba(232,199,142,.5);font-size:24px}.spark-one{top:23%;right:23%}.spark-two{bottom:24%;left:22%;font-size:30px}
+@keyframes lensFloat{0%,100%{transform:rotateX(9deg) rotateY(-12deg) translateY(0)}50%{transform:rotateX(12deg) rotateY(-8deg) translateY(-9px)}}
+.welcome-intro{max-width:var(--max);margin:18px auto 8px;padding:65px clamp(24px,6vw,76px);position:relative;overflow:hidden;border:1px solid rgba(226,188,139,.2);border-radius:32px;background:linear-gradient(118deg,rgba(39,34,27,.92),rgba(18,17,15,.93) 58%,rgba(31,27,22,.94));box-shadow:0 28px 70px rgba(0,0,0,.25);isolation:isolate}
+.welcome-intro::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 0 49.8%,rgba(226,188,139,.055) 50%,transparent 50.2%)}
+.intro-orb{position:absolute;z-index:-1;border-radius:50%;pointer-events:none}.intro-orb-a{width:270px;height:270px;right:9%;top:-155px;border:1px solid rgba(226,188,139,.23);box-shadow:0 0 65px rgba(197,155,98,.12)}.intro-orb-b{width:130px;height:130px;right:20%;bottom:-90px;background:radial-gradient(circle,rgba(197,155,98,.19),transparent 70%)}
+.intro-kicker{display:flex;align-items:center;gap:12px;color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.2em}.intro-kicker-line{width:32px;height:1px;background:var(--gold2)}
+.welcome-intro h2{margin-top:17px;font-family:var(--font-d);font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-.035em}.welcome-intro h2 span{color:var(--gold2)}
+.welcome-intro>p{max-width:690px;margin-top:18px;color:rgba(250,246,239,.69);font-size:15px;line-height:1.85}
+.intro-link{display:inline-flex;align-items:center;gap:12px;margin-top:24px;color:#f3dfbd;font-weight:700;font-size:14px}.intro-link span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(197,155,98,.2);border:1px solid rgba(226,188,139,.4);transition:.25s}.intro-link:hover span{background:var(--gold);transform:translate(3px,-3px)}
+.intro-signature{position:absolute;right:clamp(24px,6vw,76px);bottom:28px;color:rgba(250,246,239,.32);font-size:9px;letter-spacing:.18em}.intro-signature b{color:rgba(226,188,139,.74)}.intro-signature i{font-style:normal;color:var(--gold2);padding:0 6px}
+.home-page-grid{max-width:1000px;margin:0 auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.home-page-card .folder-cover{aspect-ratio:16/9;background:#171512}
+.cover-art{width:100%;height:100%;display:block;transition:transform .65s cubic-bezier(.2,.8,.2,1);transform:scale(1.005)}
+.home-page-card:hover .cover-art{transform:scale(1.055)}
+.home-page-card .folder-cover::after{background:linear-gradient(0deg,rgba(12,11,10,.34),transparent 60%)}
+@media(max-width:600px){.home-page-grid{grid-template-columns:1fr;gap:16px}.welcome-intro{padding:42px 25px 76px;border-radius:24px}.intro-signature{bottom:22px;left:25px;right:auto;font-size:8px}.home-hero-visual{margin:32px auto 8px;border-radius:26px}.hero-art-chip{font-size:8px;padding:8px 10px}.chip-one{left:5%}.chip-two{right:5%}.hero-art-orbit{width:320px}}
+
+</style>
 </head>
 <body>
-
-<!-- =========================
-     NAVIGATION BAR
-========================= -->
-<div class="nav-wrapper">
-    <header class="navbar">
-        <a href="#home" class="brand-logo">
-            <span class="brand-dot"></span>
-            Another Visual
-        </a>
-
-        <nav>
-            <ul class="nav-list" id="navMenu">
-                <li><a href="#home" class="active">Home</a></li>
-                <li><a href="#filosofi">Filosofi</a></li>
-                <li><a href="#portfolio">Portfolio</a></li>
-                <li><a href="#pricelist">Pricelist</a></li>
-                <li><a href="#tentang">Tentang Kami</a></li>
-                <li><a href="#kontak">Kontak</a></li>
-            </ul>
-        </nav>
-
-        <a href="https://wa.me/6287765829615" target="_blank" rel="noopener noreferrer" class="nav-btn-action btn-pill">
-            Booking Jadwal
-        </a>
-
-        <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu" aria-expanded="false">☰</button>
-    </header>
+<div id="progress"></div>
+<div class="bg3d"><div class="bg-grid"></div><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div><div class="ring3d"></div></div>
+<div class="nav-wrap">
+<header class="navbar">
+<a href="index.html" class="brand"><i></i>Another Visual</a>
+<nav><ul class="nav-list" id="navMenu">
+<li><a href="index.html" class="active">Home</a></li>
+<li><a href="filosofi.html">Filosofi</a></li>
+<li><a href="portfolio.html">Portfolio</a></li>
+<li><a href="pricelist.html">Pricelist</a></li>
+<li><a href="tentang.html">Tentang Kami</a></li>
+<li><a href="kontak.html">Kontak</a></li>
+</ul></nav>
+<a href="https://wa.me/6287765829615" target="_blank" rel="noopener noreferrer" class="btn btn-gold nav-cta">Booking Jadwal</a>
+<button class="menu-toggle" id="menuToggle" aria-label="Buka Menu" aria-expanded="false">☰</button>
+</header>
 </div>
+<section id="home" class="hero">
+<span class="hero-tag"> SELAMAT DATANG DI ANOTHER VISUAL </span>
+<div class="home-welcome">Momen terbaik Anda layak diceritakan dengan cara yang istimewa.</div>
+<h1>Mengabadikan Momen<br><span class="grad">Penuh Karakter.</span></h1>
+<p>Senang Anda berkunjung. Kami siap mengabadikan kisah dan momen berharga Anda melalui fotografi, videografi, dan produksi drone yang berkarakter yang dikemas dengan sentuhan sinematik yang elegan.</p>
+<div class="hero-actions">
+<a href="portfolio.html" class="btn btn-gold">Jelajahi Portfolio →</a>
+<a href="pricelist.html" class="btn btn-ghost">Lihat Pricelist</a>
+</div>
+<div class="home-hero-visual" aria-label="Ilustrasi abstrak lensa dan cahaya Another Visual">
+<div class="hero-art-halo"></div><div class="hero-art-orbit orbit-a"></div><div class="hero-art-orbit orbit-b"></div>
+<div class="hero-lens"><div class="lens-ring"><div class="lens-core"><span>AV</span></div></div></div>
+<div class="hero-art-chip chip-one">VISUAL STORYTELLING</div><div class="hero-art-chip chip-two"> SINCE 2021</div>
+<div class="hero-art-spark spark-one"></div><div class="hero-art-spark spark-two"></div>
+</div>
+<div class="marquee"><div class="marquee-track" id="mqTrack"></div></div>
+</section>
+<section class="welcome-intro reveal">
+<div class="intro-orb intro-orb-a"></div><div class="intro-orb intro-orb-b"></div>
+<div class="intro-kicker"><span class="intro-kicker-line"></span> CERITA ANDA, VISI KAMI</div>
+<h2>Selamat datang.<br><span>Senang bisa bertemu Anda.</span></h2>
+<p>Setiap momen punya cerita yang layak dikenang. Bersama Another Visual, Anda bisa merencanakan dokumentasi yang terasa personal, indah, dan penuh karakter—dari obrolan pertama hingga hasil akhir siap dibagikan.</p>
+<a class="intro-link" href="kontak.html">Ceritakan rencana Anda <span>↗</span></a>
+<div class="intro-signature">ANOTHER <b>VISUAL</b><i>•</i> PHOTOGRAPHY &amp; FILM</div>
+</section>
+<section class="section reveal home-pages" style="padding-top:18px">
+<div class="sec-head" style="text-align:center"><span class="eyebrow">Kenali Another Visual</span><h2>Temukan layanan<br>yang Anda butuhkan.</h2><p style="margin:14px auto 0">Jelajahi cerita, paket, dan tim kami. Kami akan senang menjadi bagian dari momen Anda.</p></div>
+<div class="folder-grid home-page-grid">
+<a href="filosofi.html" class="folder-card home-page-card tilt"><div class="folder-cover"><svg class="cover-art art-philosophy" viewBox="0 0 700 390" role="img" aria-label="Ilustrasi lensa artistik"><defs><linearGradient id="phbg" x2="1" y2="1"><stop stop-color="#26221d"/><stop offset="1" stop-color="#090a0b"/></linearGradient><radialGradient id="phlens"><stop stop-color="#d9b77e"/><stop offset=".34" stop-color="#544530"/><stop offset=".7" stop-color="#171819"/><stop offset="1" stop-color="#a77d42"/></radialGradient><linearGradient id="phline"><stop stop-color="#e6cb9b" stop-opacity=".05"/><stop offset=".5" stop-color="#e6cb9b" stop-opacity=".8"/><stop offset="1" stop-color="#e6cb9b" stop-opacity=".05"/></linearGradient></defs><rect width="700" height="390" fill="url(#phbg)"/><circle cx="350" cy="180" r="182" fill="none" stroke="url(#phline)" stroke-width="1"/><circle cx="350" cy="180" r="145" fill="none" stroke="#d9b77e" stroke-opacity=".22"/><circle cx="350" cy="180" r="108" fill="url(#phlens)" stroke="#e6cb9b" stroke-opacity=".8" stroke-width="2"/><circle cx="350" cy="180" r="70" fill="#111315" stroke="#a77d42" stroke-width="4"/><circle cx="350" cy="180" r="43" fill="#282a29" stroke="#e6cb9b" stroke-opacity=".7"/><circle cx="350" cy="180" r="19" fill="#d9b77e"/><path d="M130 315 Q350 265 570 315" fill="none" stroke="#d9b77e" stroke-opacity=".35"/><path d="M150 70h115M435 70h115" stroke="#d9b77e" stroke-opacity=".45"/><text x="350" y="350" fill="#eee4d2" opacity=".8" font-size="12" text-anchor="middle" letter-spacing="7" font-family="Arial">MELIHAT DENGAN RASA</text></svg><span class="home-cover-label">OUR PHILOSOPHY</span></div><div class="folder-info"><div><h3>Filosofi</h3><span>Cerita di balik setiap karya</span></div><div class="open-arrow">→</div></div></a>
+<a href="pricelist.html" class="folder-card home-page-card tilt"><div class="folder-cover"><svg class="cover-art art-services" viewBox="0 0 700 390" role="img" aria-label="Ilustrasi paket kreatif"><defs><linearGradient id="svbg" x2="1" y2="1"><stop stop-color="#30291f"/><stop offset="1" stop-color="#11100e"/></linearGradient><linearGradient id="svgold" x2="0" y2="1"><stop stop-color="#f0d29b"/><stop offset="1" stop-color="#9c6d35"/></linearGradient><filter id="svshadow"><feGaussianBlur stdDeviation="14"/></filter></defs><rect width="700" height="390" fill="url(#svbg)"/><ellipse cx="350" cy="316" rx="220" ry="28" fill="#000" opacity=".7" filter="url(#svshadow)"/><path d="M145 275 350 165l205 110-205 95z" fill="#4b3928" stroke="#d9b77e" stroke-opacity=".55"/><path d="M145 275v-92l205-112v94z" fill="#34291f" stroke="#d9b77e" stroke-opacity=".45"/><path d="M350 165V71l205 112v92z" fill="#241f1a" stroke="#d9b77e" stroke-opacity=".45"/><rect x="251" y="132" width="198" height="114" rx="10" transform="rotate(-2 251 132)" fill="#191817" stroke="url(#svgold)"/><rect x="268" y="146" width="165" height="85" rx="5" fill="#d9b77e"/><path d="M295 184h111M311 201h79" stroke="#30271d" stroke-width="5" stroke-linecap="round"/><circle cx="350" cy="103" r="23" fill="url(#svgold)"/><path d="M350 90v26M337 103h26" stroke="#3d2d1d" stroke-width="2"/><text x="350" y="350" fill="#eee4d2" opacity=".8" font-size="12" text-anchor="middle" letter-spacing="7" font-family="Arial">PAKET YANG PAS UNTUK ANDA</text></svg><span class="home-cover-label">OUR SERVICES</span></div><div class="folder-info"><div><h3>Pricelist</h3><span>Pilih paket sesuai cerita Anda</span></div><div class="open-arrow">→</div></div></a>
+<a href="tentang.html" class="folder-card home-page-card tilt"><div class="folder-cover"><svg class="cover-art art-about" viewBox="0 0 700 390" role="img" aria-label="Ilustrasi identitas tim Another Visual"><defs><linearGradient id="abg" x2="1" y2="1"><stop stop-color="#262a2a"/><stop offset="1" stop-color="#11100e"/></linearGradient><linearGradient id="avgold"><stop stop-color="#f2d7a3"/><stop offset="1" stop-color="#a9793f"/></linearGradient></defs><rect width="700" height="390" fill="url(#abg)"/><circle cx="350" cy="184" r="148" fill="none" stroke="#d9b77e" stroke-opacity=".12" stroke-width="1"/><circle cx="350" cy="184" r="113" fill="none" stroke="#d9b77e" stroke-opacity=".33" stroke-dasharray="3 10" stroke-width="2"/><path d="M196 222c28-74 90-116 154-116s126 42 154 116" fill="none" stroke="url(#avgold)" stroke-width="2" opacity=".75"/><circle cx="350" cy="172" r="72" fill="#171715" stroke="url(#avgold)" stroke-width="2"/><text x="350" y="190" text-anchor="middle" fill="url(#avgold)" font-size="54" font-weight="700" letter-spacing="-5" font-family="Arial">AV</text><path d="M237 281q113-64 226 0" fill="none" stroke="#d9b77e" stroke-opacity=".55"/><circle cx="196" cy="222" r="6" fill="#edd19c"/><circle cx="504" cy="222" r="6" fill="#edd19c"/><text x="350" y="350" fill="#eee4d2" opacity=".8" font-size="12" text-anchor="middle" letter-spacing="7" font-family="Arial">KREATIF • PERSONAL • PROFESIONAL</text></svg><span class="home-cover-label">MEET THE TEAM</span></div><div class="folder-info"><div><h3>Tentang Kami</h3><span>Kenali tim dan perusahaan kami</span></div><div class="open-arrow">→</div></div></a>
+<a href="kontak.html" class="folder-card home-page-card tilt"><div class="folder-cover"><svg class="cover-art art-contact" viewBox="0 0 700 390" role="img" aria-label="Ilustrasi komunikasi"><defs><linearGradient id="cbg" x2="1" y2="1"><stop stop-color="#29241e"/><stop offset="1" stop-color="#101012"/></linearGradient><linearGradient id="cgold" x2="1" y2="1"><stop stop-color="#efd19a"/><stop offset="1" stop-color="#a5753e"/></linearGradient><filter id="cglow"><feGaussianBlur stdDeviation="22"/></filter></defs><rect width="700" height="390" fill="url(#cbg)"/><circle cx="350" cy="190" r="118" fill="#d9b77e" opacity=".12" filter="url(#cglow)"/><rect x="227" y="110" width="246" height="157" rx="20" fill="#1a1917" stroke="url(#cgold)" stroke-width="2"/><path d="m238 125 112 90 112-90" fill="none" stroke="url(#cgold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M240 247l77-70M460 247l-77-70" fill="none" stroke="#d9b77e" stroke-opacity=".5" stroke-width="2"/><circle cx="190" cy="150" r="18" fill="#d9b77e" opacity=".8"/><circle cx="510" cy="218" r="12" fill="#d9b77e" opacity=".65"/><path d="M153 278h394" stroke="#d9b77e" stroke-opacity=".28"/><text x="350" y="330" fill="#eee4d2" opacity=".8" font-size="12" text-anchor="middle" letter-spacing="7" font-family="Arial">MULAI DARI SEBUAH CERITA</text></svg><span class="home-cover-label">LET'S CONNECT</span></div><div class="folder-info"><div><h3>Kontak</h3><span>Mari mulai rencanakan momen Anda</span></div><div class="open-arrow">→</div></div></a>
+</div>
+</section>
 
-<main>
-
-    <!-- =========================
-         HERO SECTION (CLEAN & SYMMETRIC)
-    ========================= -->
-    <section id="home" class="hero-section">
-        <span class="hero-tag">Photography • Videography • Drone</span>
-        <h1>
-            Mengabadikan Momen<br>
-            <span>Penuh Karakter.</span>
-        </h1>
-        <p>
-            Studio produksi visual profesional yang merangkai setiap detik cerita
-            berharga Anda menjadi mahakarya sinematik abadi.
-        </p>
-        <div class="hero-actions">
-            <a href="#portfolio" class="btn-pill btn-dark">Jelajahi Portfolio</a>
-            <a href="#pricelist" class="btn-pill btn-light">Lihat Pricelist</a>
-        </div>
-    </section>
-
-    <!-- =========================
-         01. FILOSOFI
-    ========================= -->
-    <section id="filosofi" class="content-section">
-        <div class="sec-header">
-            <span class="sec-eyebrow">01 • Filosofi &amp; Visi</span>
-            <h2>Visual yang<br>punya cerita.</h2>
-        </div>
-
-        <div class="filosofi-grid">
-            <article class="filosofi-box">
-                <div class="filosofi-num">01</div>
-                <h3>Estetika Tanpa Batas</h3>
-                <p>
-                    Kami percaya bahwa mahakarya visual tidak ditentukan seberapa
-                    mahal alat yang digenggam, melainkan ketajaman mata seorang
-                    kreator dalam merangkai komposisi dan emosi di setiap jepretan.
-                </p>
-            </article>
-
-            <article class="filosofi-box">
-                <div class="filosofi-num">02</div>
-                <h3>Karya yang Berbicara</h3>
-                <p>
-                    Visi utama kami adalah menghadirkan standar visual tertinggi yang
-                    menyentuh hati. Melalui teknik pencahayaan matang dan sudut
-                    pandang sinematik, setiap momen diabadikan dengan makna mendalam.
-                </p>
-            </article>
-        </div>
-    </section>
-
-    <!-- =========================
-         02. PORTFOLIO (ALL 95+ PHOTOS FULLY UNLOCKED)
-    ========================= -->
-    <section id="portfolio" class="content-section">
-        <div class="sec-header">
-            <span class="sec-eyebrow">02 • Selected Works</span>
-            <h2>Arsip Karya Terbuka.</h2>
-            <p>Seluruh foto dari setiap kategori dapat diakses langsung secara instan.</p>
-        </div>
-
-        <div class="filter-nav">
-            <button class="filter-chip active" data-filter="all">Semua Folder</button>
-            <button class="filter-chip" data-filter="wedding">Wedding</button>
-            <button class="filter-chip" data-filter="engagement">Engagement</button>
-            <button class="filter-chip" data-filter="wisuda">Wisuda</button>
-            <button class="filter-chip" data-filter="event">Event</button>
-            <button class="filter-chip" data-filter="drone">Drone</button>
-            <button class="filter-chip" data-filter="videography">Videography</button>
-        </div>
-
-        <div class="portfolio-grid">
-            <!-- WEDDING -->
-            <div class="portfolio-card wedding"
-                data-title="Wedding Falaq & Cindy"
-                data-images='[
-                    "https://lh3.googleusercontent.com/d/1K5JYuw4FpqSI9NEduRvZNm_8eJRS_Mr2",
-                    "https://lh3.googleusercontent.com/d/1sJJIfzNtLeDnY69v5W9it6EMWJzScWO",
-                    "https://lh3.googleusercontent.com/d/18V0VTAzCCy9rw8Pkyy3jwVr06jbwqXjE",
-                    "https://lh3.googleusercontent.com/d/18AiExWPI4x61GapsGDVEBAq6v3mhiUvw",
-                    "https://lh3.googleusercontent.com/d/1jKrtiykv5AEAyyIixWZJIblm4kwSbvj3",
-                    "https://lh3.googleusercontent.com/d/1VikQ2MtDl94PstxWeOPGFGZZBA76wRAJ",
-                    "https://lh3.googleusercontent.com/d/18UYnUMDsVlxNF5CD3oRa7ShpY560WHPY",
-                    "https://lh3.googleusercontent.com/d/12_urvrE4195fyQmf1RhEv3-ToTvxv6l5",
-                    "https://lh3.googleusercontent.com/d/1ffcvFRZDPaoMzVLIgqm3GgDp83qRak6v"
-                ]'>
-                <div class="portfolio-thumb skeleton-box">
-                    <img src="https://lh3.googleusercontent.com/d/1K5JYuw4FpqSI9NEduRvZNm_8eJRS_Mr2" alt="Wedding Falaq & Cindy" loading="lazy" decoding="async">
-                    <span class="portfolio-badge">9 Foto</span>
-                </div>
-                <div class="portfolio-info">
-                    <div>
-                        <h3>Falaq &amp; Cindy</h3>
-                        <span>Wedding</span>
-                    </div>
-                    <span>↗</span>
-                </div>
-            </div>
-
-            <!-- ENGAGEMENT -->
-            <div class="portfolio-card engagement"
-                data-title="Engagement Fikry & Reny"
-                data-images='[
-                    "https://lh3.googleusercontent.com/d/1CSJdaeY-POpOhoytFeI4PyPvCc6_43Jk",
-                    "https://lh3.googleusercontent.com/d/1RZIXo9bAFTMbIv327LqCBZZys3No0Jop",
-                    "https://lh3.googleusercontent.com/d/16RB0mGvb4YMqixSaT5ugndThBWce_IP4",
-                    "https://lh3.googleusercontent.com/d/1pgDLZcUJxZ5fiGv4EadaWnQyigXkrLmc",
-                    "https://lh3.googleusercontent.com/d/1ul39oBgor5kz0XAVGsM0vEPVOcfrKVv9",
-                    "https://lh3.googleusercontent.com/d/1JLmj7thqafLvTXMTqGZXCLMx5mo1gtpm",
-                    "https://lh3.googleusercontent.com/d/1aVgL_GPfg2adk_RN1UYLaL1vM1wkZ8iw",
-                    "https://lh3.googleusercontent.com/d/1bl36KWAmRwiRCaqQicr1xZhBOc86RcwO",
-                    "https://lh3.googleusercontent.com/d/17yN3ucaM5EtI46O7e8fGwdWyKxfylyCW",
-                    "https://lh3.googleusercontent.com/d/1boUj5TLrYIWDkrcgW8AQsTghgnke36rk",
-                    "https://lh3.googleusercontent.com/d/1UmCat8QQcEtkDr2KyzhM0yWys7l7LDkc",
-                    "https://lh3.googleusercontent.com/d/19I127-vR7AFi6OKdj2vFYBLA6DJofGMU",
-                    "https://lh3.googleusercontent.com/d/1Ui7W4zjre4TtivvXq2NDbsyw3gTqqIhC"
-                ]'>
-                <div class="portfolio-thumb skeleton-box">
-                    <img src="https://lh3.googleusercontent.com/d/1CSJdaeY-POpOhoytFeI4PyPvCc6_43Jk" alt="Engagement Fikry & Reny" loading="lazy" decoding="async">
-                    <span class="portfolio-badge">13 Foto</span>
-                </div>
-                <div class="portfolio-info">
-                    <div>
-                        <h3>Fikry &amp; Reny</h3>
-                        <span>Engagement</span>
-                    </div>
-                    <span>↗</span>
-                </div>
-            </div>
-
-            <!-- WISUDA -->
-            <div class="portfolio-card wisuda"
-                data-title="Wisuda Reny Riani"
-                data-images='[
-                    "https://lh3.googleusercontent.com/d/1tdANeaA_DLSrfHtAXZQQEDzNckCwCl_u",
-                    "https://lh3.googleusercontent.com/d/1ANX4TlyLrA2rg4es-1twvUenPk2xD8ha",
-                    "https://lh3.googleusercontent.com/d/1L9HRUY0fNw6iAVpeb3TofmZWORZY82so",
-                    "https://lh3.googleusercontent.com/d/1X4687Zb8Zos-tGLzKB44nmIBlZeBrR9_",
-                    "https://lh3.googleusercontent.com/d/1CTqP6v3eLVrPBklcaRW7sttGg4_QwgCx",
-                    "https://lh3.googleusercontent.com/d/1sPew-WXRoUgqJr-7rJXoqHli882oFJi1"
-                ]'>
-                <div class="portfolio-thumb skeleton-box">
-                    <img src="https://lh3.googleusercontent.com/d/1tdANeaA_DLSrfHtAXZQQEDzNckCwCl_u" alt="Wisuda Reny Riani" loading="lazy" decoding="async">
-                    <span class="portfolio-badge">6 Foto</span>
-                </div>
-                <div class="portfolio-info">
-                    <div>
-                        <h3>Reny Riani</h3>
-                        <span>Wisuda</span>
-                    </div>
-                    <span>↗</span>
-                </div>
-            </div>
-
-            <!-- EVENT 1 -->
-            <div class="portfolio-card event"
-                data-title="Jalan Santai Kemerdekaan 2025"
-                data-images='[
-                    "https://lh3.googleusercontent.com/d/1_axQ1oATs8QwUrEDC56LEWqSs5cwa5LA",
-                    "https://lh3.googleusercontent.com/d/1rLXnbHyq6fo_bcscrBcXqjiXNjQ9dcYN",
-                    "https://lh3.googleusercontent.com/d/1zkjFPSBp0x4keMEPfFJv0tGuRjHae2GL",
-                    "https://lh3.googleusercontent.com/d/1cWtB847VpSlCIG_KqRce9I6_5ql_TU5O",
-                    "https://lh3.googleusercontent.com/d/1fT-R800YeD44qZNZnl-KKq6qPQkgs39p"
-                ]'>
-                <div class="portfolio-thumb skeleton-box">
-                    <img src="https://lh3.googleusercontent.com/d/1_axQ1oATs8QwUrEDC56LEWqSs5cwa5LA" alt="Jalan Santai 2025" loading="lazy" decoding="async">
-                    <span class="portfolio-badge">5 Foto</span>
-                </div>
-                <div class="portfolio-info">
-                    <div>
-                        <h3>Jalan Santai 2025</h3>
-                        <span>Event</span>
-                    </div>
-                    <span>↗</span>
-                </div>
-            </div>
-
-            <!-- EVENT 2 -->
-            <div class="portfolio-card event"
-                data-title="Birthday Party Shifa Derma Hapsari"
-                data-images='[
-                    "https://lh3.googleusercontent.com/d/1N8-sIvxr8eRICT9wMClRGXyJ9yg-WUTP",
-                    "https://lh3.googleusercontent.com/d/1Kr6qz8GT-HVv82WTRv-MY71KsoZGnJnl",
-                    "https://lh3.googleusercontent.com/d/10YXaft2ZExYEacVuol2zFp_AOas-eRo1",
-                    "https://lh3.googleusercontent.com/d/1H_a6sd6MgSwJsi9hijA9-ZF00pHgbk4T",
-                    "https://lh3.googleusercontent.com/d/1QCaSzkwp1ajyZdrr5GWoSbTnPV_Hfz-D",
-                    "https://lh3.googleusercontent.com/d/1UWt9F8kFj4MZYh_nR-25vWI8q3fzWQAs",
-                    "https://lh3.googleusercontent.com/d/1xytZeJttsAUARa5dX12eKjmsAtWKLRxs",
-                    "https://lh3.googleusercontent.com/d/1K-2JFojdFZ3PBlmVrWztzKs3J5Vj-4_A",
-                    "https://lh3.googleusercontent.com/d/1_uFxx6Oj8mXfE6BdA_D7tbKw80gFSy-B",
-                    "https://lh3.googleusercontent.com/d/1Efld3NKoTzX8sK7VCZlcl7cbS3oKROqH",
-                    "https://lh3.googleusercontent.com/d/1XhC7QPcsF1-64OegG1WNJryA2ODnBlKg",
-                    "https://lh3.googleusercontent.com/d/11qDcFJ33eFJuvilWnYXDlvhHMPdhpIyD",
-                    "https://lh3.googleusercontent.com/d/1rRxSq32KlKwQ6Y5tioCCaazpPtu3Klae",
-                    "https://lh3.googleusercontent.com/d/1PderuDJmq8xsbk5KGGMb2py8fI9In3hh",
-                    "https://lh3.googleusercontent.com/d/1Dzu4O2B-zh0_cyMr6Pot89eJ0zsdD22A"
-                ]'>
-                <div class="portfolio-thumb skeleton-box">
-                    <img src="https://lh3.googleusercontent.com/d/1N8-sIvxr8eRICT9wMClRGXyJ9yg-WUTP" alt="Birthday Party Shifa" loading="lazy" decoding="async">
-                    <span class="portfolio-badge">15 Foto</span>
-                </div>
-                <div class="portfolio-info">
-                    <div>
-                        <h3>Birthday Shifa</h3>
-                        <span>Event</span>
-                    </div>
-                    <span>↗</span>
-                </div>
-            </div>
-
-            <!-- DRONE -->
-            <div class="portfolio-card drone"
-                data-title="Drone Portfolio"
-                data-images='["https://lh3.googleusercontent.com/d/1ix8PFZabGoFm6jlFE6ojmVL-CM3pgeEH", "https://lh3.googleusercontent.com/d/1DA5nIEIucf04vGHfx0tulcfGPTxba1rA", "https://lh3.googleusercontent.com/d/1rptKV3QXFI4ivoSDlGcue6A-YG4M8ZFg", "https://lh3.googleusercontent.com/d/1BZUI3wBkROLpuujC9WbnqFkjcXgZCHyx", "https://lh3.googleusercontent.com/d/18fX3-8EpSx6pHSK3HglSNqQWFkrcgxym", "https://lh3.googleusercontent.com/d/1nkNbXOcnK91JFPeLrj4s9rbYHPTwctpA", "https://lh3.googleusercontent.com/d/1uDb989skMqhKJxKe3WUG8dOWGfI9M3Ro", "https://lh3.googleusercontent.com/d/1V8U8Xz4F0EWZrQHc1_oIZexAqlO7Wv7J", "https://lh3.googleusercontent.com/d/1tL7R-NdUXeTr_brEQcx6RieGy1siq8-c", "https://lh3.googleusercontent.com/d/1jcXWF6V6TW5_BTiLvkvfNrFFXnKxMrsS", "https://lh3.googleusercontent.com/d/1uc5bZLwcv3xaDhv9bQaYRXG1b_Vj3aNX", "https://lh3.googleusercontent.com/d/1KyaegWZ2jmyZbj7QqebsZ6bXHarKQURY", "https://lh3.googleusercontent.com/d/1UJVuBhofZ49Q1SnZPvoCFa9wdGbRfzkE", "https://lh3.googleusercontent.com/d/1YTy75Q_xl0z_jSRMYjB1DGodz5x-JiPg", "https://lh3.googleusercontent.com/d/1-E-TOnhc8zQKeUwjAn9Xfo27Ogb6iNtJ", "https://lh3.googleusercontent.com/d/1jk0a_cJ36NWV450UdQlMTzDM1l8SFvB8", "https://lh3.googleusercontent.com/d/13nG30v3eKsSObL0bkoPQQvJcT_0l1kg8", "https://lh3.googleusercontent.com/d/1URQ2bNLbEXmRpXV6AStfcCr63FKa6iW9", "https://lh3.googleusercontent.com/d/107JWD_wCg0JjZ8GHCHxH1Y4WhY3lG204", "https://lh3.googleusercontent.com/d/1AubquDuZbKcLFXZvAWcJ9qJ5ut3U76Z1", "https://lh3.googleusercontent.com/d/1o8lJ9ABIoTN03y5ajnCPmhdPOfHRgMTS", "https://lh3.googleusercontent.com/d/1kA4H12H3ZmJrt0--vBBMxcP0MMyEmG0Q", "https://lh3.googleusercontent.com/d/1nYWTXD7VRvaywNhuQWNgFsdCkzo4T5x8", "https://lh3.googleusercontent.com/d/1_eUaPx43He4cxL2JQhJEXbgy0zX3xwp1", "https://lh3.googleusercontent.com/d/1P0ppEpBJdRfZkSftgHoLRHH6sX-VxYH2", "https://lh3.googleusercontent.com/d/13LTC63ylIBnyT0lwhX68Sb6H475bAOoe", "https://lh3.googleusercontent.com/d/1Q7VfRni3TzXbpfgQrmS8CLIWtxU4BI9d", "https://lh3.googleusercontent.com/d/1CDAEkMvJRR-DrDW2yt_ISEFAjL0zYj4n", "https://lh3.googleusercontent.com/d/1hJ6vy0Vq7aY4gWX6Q1e0whMS0_c5OpFB", "https://lh3.googleusercontent.com/d/1ZtbGdXsrJD0rzLq5pwJlWY73kLZ5U1bB", "https://lh3.googleusercontent.com/d/1vlyfoNQuS_AcDjv7tfDWAmjCuMt3mL0K", "https://lh3.googleusercontent.com/d/1ts0QxFqlDXVWBDcfrSQOX6QKB-xJ9pRH", "https://lh3.googleusercontent.com/d/1ix8PFZabGoFm6jlFE6ojmVL-CM3pgeEH", "https://lh3.googleusercontent.com/d/1tytlEMmFJfGrZ08L9WcpYI3OuI5AOw-W", "https://lh3.googleusercontent.com/d/13qe_JkelSYOx70cmAgJ0QglhZbap-DCa", "https://lh3.googleusercontent.com/d/1bOGveg932eYCJWyrlBNC34YP13Yt2Y9t", "https://lh3.googleusercontent.com/d/1FMHECBnwX4nc9iJncd9s-CRv5OrlSo8A", "https://lh3.googleusercontent.com/d/1MSCx4oimL6_2QiSWMqrTDAXvXs-5X_25", "https://lh3.googleusercontent.com/d/1F8Cf_-L01kvJHhgP76_r_y-tu1IjKiYs", "https://lh3.googleusercontent.com/d/1EYizaC9o4kVmFbEdy7CLde-fHt9P7LIs", "https://lh3.googleusercontent.com/d/1rS0sMoqxYEkqj3n152_gY2FgE8rNqOYr", "https://lh3.googleusercontent.com/d/1L_jBpBIsWyBCy8OATkBAmo1rBCNl6IN9", "https://lh3.googleusercontent.com/d/1MbQ_Xe9N6NFRnIE4DDBGgksVsbsB2AwJ", "https://lh3.googleusercontent.com/d/1KAzACZnwLrbKge35dj4IHkAcAaTdlBGE", "https://lh3.googleusercontent.com/d/1YFkM18nekB2NQKHNgUG-Vtrdib1SEbsO", "https://lh3.googleusercontent.com/d/1kIUIP7KqXeAZ-Kl598Sj3WToNB5bIGsj", "https://lh3.googleusercontent.com/d/1NJHVePpy-C9ZY7ZIQ8M-Q_5PqEiOh7av"]'>
-                <div class="portfolio-thumb skeleton-box">
-                    <img src="https://lh3.googleusercontent.com/d/16b7b32nKjhcsnp1XKrlGKrWcXQ83fT7p" alt="Drone Portfolio" loading="lazy" decoding="async">
-                    <span class="portfolio-badge">47 Foto</span>
-                </div>
-                <div class="portfolio-info">
-                    <div>
-                        <h3>Drone Portfolio</h3>
-                        <span>Aerial</span>
-                    </div>
-                    <span>↗</span>
-                </div>
-            </div>
-
-            <!-- VIDEOGRAPHY 1 -->
-            <div class="portfolio-card videography event"
-                data-title="Kokurikuler FIB UI SMAN 31 Jakarta"
-                data-vid="1kwiSijqO5K8HBjKHJPu-qROTJdcwcL2q"
-                data-video="https://drive.google.com/file/d/1kwiSijqO5K8HBjKHJPu-qROTJdcwcL2q/preview?autoplay=1">
-                <div class="portfolio-thumb skeleton-box">
-                    <img src="https://lh3.googleusercontent.com/d/1kwiSijqO5K8HBjKHJPu-qROTJdcwcL2q" alt="Kokurikuler FIB UI SMAN 31 Jakarta" loading="lazy" decoding="async">
-                    <span class="portfolio-badge">Video • Event</span>
-                    <span class="video-play-btn">▶</span>
-                </div>
-                <div class="portfolio-info">
-                    <div>
-                        <h3>Kokurikuler FIB UI SMAN 31 Jakarta</h3>
-                        <span>Videography • Event</span>
-                    </div>
-                    <span>↗</span>
-                </div>
-            </div>
-
-            <!-- VIDEOGRAPHY 2 -->
-            <div class="portfolio-card videography event"
-                data-title="Video Kreatif Perpustakaan Mentari Ilmu"
-                data-vid="1nuAFKVR7qFmzkukGrTDG4AWCcifsumF8"
-                data-video="https://drive.google.com/file/d/1nuAFKVR7qFmzkukGrTDG4AWCcifsumF8/preview?autoplay=1">
-                <div class="portfolio-thumb skeleton-box">
-                    <img src="https://lh3.googleusercontent.com/d/1nuAFKVR7qFmzkukGrTDG4AWCcifsumF8" alt="Video Kreatif Perpustakaan Mentari Ilmu" loading="lazy" decoding="async">
-                    <span class="portfolio-badge">Video • Event</span>
-                    <span class="video-play-btn">▶</span>
-                </div>
-                <div class="portfolio-info">
-                    <div>
-                        <h3>Video Kreatif Perpustakaan Mentari Ilmu</h3>
-                        <span>Videography • Event</span>
-                    </div>
-                    <span>↗</span>
-                </div>
-            </div>
-
-            <!-- VIDEOGRAPHY 3 -->
-            <div class="portfolio-card videography event"
-                data-title="After Movie XI-3"
-                data-vid="1ML131FX-zXkWs4_60VoInSVrq11PFkBb"
-                data-video="https://drive.google.com/file/d/1ML131FX-zXkWs4_60VoInSVrq11PFkBb/preview?autoplay=1">
-                <div class="portfolio-thumb skeleton-box">
-                    <img src="https://lh3.googleusercontent.com/d/1ML131FX-zXkWs4_60VoInSVrq11PFkBb" alt="After Movie XI-3" loading="lazy" decoding="async">
-                    <span class="portfolio-badge">Video • Event</span>
-                    <span class="video-play-btn">▶</span>
-                </div>
-                <div class="portfolio-info">
-                    <div>
-                        <h3>After Movie XI-3</h3>
-                        <span>Videography • Event</span>
-                    </div>
-                    <span>↗</span>
-                </div>
-            </div>
-
-            <!-- VIDEOGRAPHY 4 -->
-            <div class="portfolio-card videography event"
-                data-title="After Movie Tofest 31"
-                data-vid="1GYEyuX69_OlUg0IU1AOmnVLhOkkI8ybp"
-                data-video="https://drive.google.com/file/d/1GYEyuX69_OlUg0IU1AOmnVLhOkkI8ybp/preview?autoplay=1">
-                <div class="portfolio-thumb skeleton-box">
-                    <img src="https://lh3.googleusercontent.com/d/1GYEyuX69_OlUg0IU1AOmnVLhOkkI8ybp" alt="After Movie Tofest 31" loading="lazy" decoding="async">
-                    <span class="portfolio-badge">Video • Event</span>
-                    <span class="video-play-btn">▶</span>
-                </div>
-                <div class="portfolio-info">
-                    <div>
-                        <h3>After Movie Tofest 31</h3>
-                        <span>Videography • Event</span>
-                    </div>
-                    <span>↗</span>
-                </div>
-            </div>
-
-            <!-- VIDEOGRAPHY 5 -->
-            <div class="portfolio-card videography event"
-                data-title="Berteman Dengan Diri Sendiri"
-                data-vid="14nlG_3gxbuMmwmj15_T9b3ClComDKrkk"
-                data-video="https://drive.google.com/file/d/14nlG_3gxbuMmwmj15_T9b3ClComDKrkk/preview?autoplay=1">
-                <div class="portfolio-thumb skeleton-box">
-                    <img src="https://lh3.googleusercontent.com/d/14nlG_3gxbuMmwmj15_T9b3ClComDKrkk" alt="Berteman Dengan Diri Sendiri" loading="lazy" decoding="async">
-                    <span class="portfolio-badge">Video • Event</span>
-                    <span class="video-play-btn">▶</span>
-                </div>
-                <div class="portfolio-info">
-                    <div>
-                        <h3>Berteman Dengan Diri Sendiri</h3>
-                        <span>Videography • Event</span>
-                    </div>
-                    <span>↗</span>
-                </div>
-            </div>
-
-            <!-- VIDEOGRAPHY 6 -->
-            <div class="portfolio-card videography event"
-                data-title="Hari Guru 2025"
-                data-vid="1qjAc-_FRpJK8XsT4txjFOxEczpXHeEFu"
-                data-video="https://drive.google.com/file/d/1qjAc-_FRpJK8XsT4txjFOxEczpXHeEFu/preview?autoplay=1">
-                <div class="portfolio-thumb skeleton-box">
-                    <img src="https://lh3.googleusercontent.com/d/1qjAc-_FRpJK8XsT4txjFOxEczpXHeEFu" alt="Hari Guru 2025" loading="lazy" decoding="async">
-                    <span class="portfolio-badge">Video • Event</span>
-                    <span class="video-play-btn">▶</span>
-                </div>
-                <div class="portfolio-info">
-                    <div>
-                        <h3>Hari Guru 2025</h3>
-                        <span>Videography • Event</span>
-                    </div>
-                    <span>↗</span>
-                </div>
-            </div>
-
-            <!-- VIDEOGRAPHY 7 -->
-            <div class="portfolio-card videography event"
-                data-title="PENSI Sekolah KB-TK-SD Pertiwi Abhilsa"
-                data-vid="1uwqgzK4QSO40bZTGo1rq4qf9L0iwo6vO"
-                data-video="https://drive.google.com/file/d/1uwqgzK4QSO40bZTGo1rq4qf9L0iwo6vO/preview?autoplay=1">
-                <div class="portfolio-thumb skeleton-box">
-                    <img src="https://lh3.googleusercontent.com/d/1uwqgzK4QSO40bZTGo1rq4qf9L0iwo6vO" alt="PENSI Sekolah KB-TK-SD Pertiwi Abhilsa" loading="lazy" decoding="async">
-                    <span class="portfolio-badge">Video • Event</span>
-                    <span class="video-play-btn">▶</span>
-                </div>
-                <div class="portfolio-info">
-                    <div>
-                        <h3>PENSI Sekolah KB-TK-SD Pertiwi Abhilsa</h3>
-                        <span>Videography • Event</span>
-                    </div>
-                    <span>↗</span>
-                </div>
-            </div>
-
-            <!-- VIDEOGRAPHY 8 -->
-            <div class="portfolio-card videography event"
-                data-title="Teaser Tocup 2026"
-                data-vid="1h1zzL3oUJZyYLYRyAkCirnsmS6Ft4cN8"
-                data-video="https://drive.google.com/file/d/1h1zzL3oUJZyYLYRyAkCirnsmS6Ft4cN8/preview?autoplay=1">
-                <div class="portfolio-thumb skeleton-box">
-                    <img src="https://lh3.googleusercontent.com/d/1h1zzL3oUJZyYLYRyAkCirnsmS6Ft4cN8" alt="Teaser Tocup 2026" loading="lazy" decoding="async">
-                    <span class="portfolio-badge">Video • Event</span>
-                    <span class="video-play-btn">▶</span>
-                </div>
-                <div class="portfolio-info">
-                    <div>
-                        <h3>Teaser Tocup 2026</h3>
-                        <span>Videography • Event</span>
-                    </div>
-                    <span>↗</span>
-                </div>
-            </div>
-
-            <!-- VIDEOGRAPHY 9 -->
-            <div class="portfolio-card videography event"
-                data-title="Cinematic Birthday Aulia Az-Zahra"
-                data-vid="1t2kdLL84d782PrEWMM5T0b19kHk-y_Q2"
-                data-video="https://drive.google.com/file/d/1t2kdLL84d782PrEWMM5T0b19kHk-y_Q2/preview?autoplay=1">
-                <div class="portfolio-thumb skeleton-box">
-                    <img src="https://lh3.googleusercontent.com/d/1t2kdLL84d782PrEWMM5T0b19kHk-y_Q2" alt="Cinematic Birthday Aulia Az-Zahra" loading="lazy" decoding="async">
-                    <span class="portfolio-badge">Video • Event</span>
-                    <span class="video-play-btn">▶</span>
-                </div>
-                <div class="portfolio-info">
-                    <div>
-                        <h3>Cinematic Birthday Aulia Az-Zahra</h3>
-                        <span>Videography • Event</span>
-                    </div>
-                    <span>↗</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- =========================
-         03. PRICELIST
-    ========================= -->
-    <section id="pricelist" class="content-section">
-        <div class="sec-header">
-            <span class="sec-eyebrow">03 • Investment &amp; Packages</span>
-            <h2>Pilih paket<br>yang sesuai.</h2>
-        </div>
-
-        <div class="price-tabs" role="tablist">
-            <button class="price-tab active" data-tab="tab-wedding">01. Wedding</button>
-            <button class="price-tab" data-tab="tab-engagement">02. Engagement</button>
-            <button class="price-tab" data-tab="tab-graduation">03. Graduation</button>
-            <button class="price-tab" data-tab="tab-event">04. Event</button>
-            <button class="price-tab" data-tab="tab-drone">05. Drone</button>
-        </div>
-
-        <!-- WEDDING (UNIFORM 3-COLUMN STACK) -->
-        <div id="tab-wedding" class="price-panel active">
-            <div class="pkg-grid">
-                <div class="pkg-card">
-                    <span class="pkg-label">Photography Only</span>
-                    <h3>Basic</h3>
-                    <div class="pkg-price">Rp 1.850.000</div>
-                    <ul class="pkg-features">
-                        <li>3 Fotografer Profesional</li>
-                        <li>Full Color Grading &amp; Editing</li>
-                        <li>Durasi 8 Jam di lokasi</li>
-                        <li>Pengiriman Via Google Drive</li>
-                        <li>Konsumsi di tanggung client</li>
-                    </ul>
-                    <a href="https://wa.me/6287765829615" target="_blank" rel="noopener noreferrer" class="pkg-btn">Pilih Paket</a>
-                </div>
-
-                <div class="pkg-card featured">
-                    <span class="pkg-label">Best Value • Photo + Video</span>
-                    <h3>Premium</h3>
-                    <div class="pkg-price">Rp 3.450.000</div>
-                    <ul class="pkg-features">
-                        <li>3 Fotografer Profesional</li>
-                        <li>Full Color Grading &amp; Editing</li>
-                        <li>1 Videografer</li>
-                        <li>Edit Video Sinematik (max 5 menit)</li>
-                        <li>Revisi Maximal 4 kali</li>
-                        <li>Durasi 8 Jam di lokasi</li>
-                        <li>Pengiriman Via Google Drive</li>
-                        <li>Konsumsi di tanggung client</li>
-                    </ul>
-                    <a href="https://wa.me/6287765829615" target="_blank" rel="noopener noreferrer" class="pkg-btn">Pilih Paket</a>
-                </div>
-
-                <div class="pkg-card">
-                    <span class="pkg-label">Full Exclusive Coverage</span>
-                    <h3>Pro</h3>
-                    <div class="pkg-price">Rp 4.950.000</div>
-                    <ul class="pkg-features">
-                        <li>4 Fotografer Profesional</li>
-                        <li>Full Color Grading &amp; Editing</li>
-                        <li>2 Videografer &amp; Cinematic Drone</li>
-                        <li>Edit Video Sinematik (max 10 menit)</li>
-                        <li>Revisi Maximal 4 kali</li>
-                        <li>Durasi Full Day di lokasi</li>
-                        <li>Pengiriman Via Google Drive</li>
-                    </ul>
-                    <a href="https://wa.me/6287765829615" target="_blank" rel="noopener noreferrer" class="pkg-btn">Pilih Paket</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- ENGAGEMENT (UNIFORM 3-COLUMN STACK) -->
-        <div id="tab-engagement" class="price-panel">
-            <div class="pkg-grid">
-                <div class="pkg-card">
-                    <span class="pkg-label">Photography Only</span>
-                    <h3>Basic</h3>
-                    <div class="pkg-price">Rp 850.000</div>
-                    <ul class="pkg-features">
-                        <li>2 Fotografer Profesional</li>
-                        <li>Full Color Grading &amp; Editing</li>
-                        <li>Durasi 4 Jam di lokasi</li>
-                        <li>Pengiriman Via Google Drive</li>
-                        <li>Konsumsi di tanggung client</li>
-                    </ul>
-                    <a href="https://wa.me/6287765829615" target="_blank" rel="noopener noreferrer" class="pkg-btn">Pilih Paket</a>
-                </div>
-
-                <div class="pkg-card featured">
-                    <span class="pkg-label">Recommended • Photo + Video</span>
-                    <h3>Premium</h3>
-                    <div class="pkg-price">Rp 1.850.000</div>
-                    <ul class="pkg-features">
-                        <li>3 Fotografer Profesional</li>
-                        <li>Full Color Grading &amp; Editing</li>
-                        <li>1 Videografer</li>
-                        <li>Edit Video Sinematik (max 5 menit)</li>
-                        <li>Revisi Maximal 4 kali</li>
-                        <li>Durasi 6 Jam di lokasi</li>
-                        <li>Pengiriman Via Google Drive</li>
-                        <li>Konsumsi di tanggung client</li>
-                    </ul>
-                    <a href="https://wa.me/6287765829615" target="_blank" rel="noopener noreferrer" class="pkg-btn">Pilih Paket</a>
-                </div>
-
-                <div class="pkg-card">
-                    <span class="pkg-label">Complete Story</span>
-                    <h3>Pro</h3>
-                    <div class="pkg-price">Rp 2.650.000</div>
-                    <ul class="pkg-features">
-                        <li>3 Fotografer Profesional</li>
-                        <li>Full Color Grading &amp; Editing</li>
-                        <li>2 Videografer Profesional</li>
-                        <li>Edit Video Sinematik (max 8 menit)</li>
-                        <li>Revisi Maximal 4 kali</li>
-                        <li>Durasi 8 Jam di lokasi</li>
-                        <li>Pengiriman Via Google Drive</li>
-                    </ul>
-                    <a href="https://wa.me/6287765829615" target="_blank" rel="noopener noreferrer" class="pkg-btn">Pilih Paket</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- GRADUATION -->
-        <div id="tab-graduation" class="price-panel">
-            <div class="pkg-grid">
-                <div class="pkg-card">
-                    <span class="pkg-label">Quick Session</span>
-                    <h3>Basic</h3>
-                    <div class="pkg-price">Rp 250.000</div>
-                    <ul class="pkg-features">
-                        <li>1 Fotografer Profesional</li>
-                        <li>Full Color Grading &amp; Editing</li>
-                        <li>Durasi 2 Jam di lokasi</li>
-                        <li>Pengiriman Via Google Drive</li>
-                        <li>Konsumsi di luar harga paket</li>
-                    </ul>
-                    <a href="https://wa.me/6287765829615" target="_blank" rel="noopener noreferrer" class="pkg-btn">Pilih Paket</a>
-                </div>
-
-                <div class="pkg-card">
-                    <span class="pkg-label">Extended Session</span>
-                    <h3>Premium</h3>
-                    <div class="pkg-price">Rp 550.000</div>
-                    <ul class="pkg-features">
-                        <li>1-2 Fotografer Profesional</li>
-                        <li>Full Color Grading &amp; Editing</li>
-                        <li>Durasi 5 Jam di lokasi</li>
-                        <li>Pengiriman Via Google Drive</li>
-                        <li>Konsumsi di luar harga paket</li>
-                    </ul>
-                    <a href="https://wa.me/6287765829615" target="_blank" rel="noopener noreferrer" class="pkg-btn">Pilih Paket</a>
-                </div>
-
-                <div class="pkg-card featured">
-                    <span class="pkg-label">Complete Photo + Video</span>
-                    <h3>Pro</h3>
-                    <div class="pkg-price">Rp 1.850.000</div>
-                    <ul class="pkg-features">
-                        <li>2 Fotografer Profesional</li>
-                        <li>Full Color Grading &amp; Editing</li>
-                        <li>1 Videografer</li>
-                        <li>Edit Video Sinematik (max 5 menit)</li>
-                        <li>Revisi Maximal 4 kali</li>
-                        <li>Durasi 6 Jam di lokasi</li>
-                        <li>Pengiriman Via Google Drive</li>
-                        <li>Konsumsi di luar harga paket</li>
-                    </ul>
-                    <a href="https://wa.me/6287765829615" target="_blank" rel="noopener noreferrer" class="pkg-btn">Pilih Paket</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- EVENT (UNIFORM 3-COLUMN STACK) -->
-        <div id="tab-event" class="price-panel">
-            <div class="pkg-grid">
-                <div class="pkg-card">
-                    <span class="pkg-label">Photography Coverage</span>
-                    <h3>Basic</h3>
-                    <div class="pkg-price">Rp 1.500.000</div>
-                    <ul class="pkg-features">
-                        <li>3 Fotografer Profesional</li>
-                        <li>Full Color Grading &amp; Editing</li>
-                        <li>Durasi 5 Jam di lokasi</li>
-                        <li>Pengiriman Via Google Drive</li>
-                        <li>Konsumsi di tanggung client</li>
-                    </ul>
-                    <a href="https://wa.me/6287765829615" target="_blank" rel="noopener noreferrer" class="pkg-btn">Pilih Paket</a>
-                </div>
-
-                <div class="pkg-card featured">
-                    <span class="pkg-label">Full Production Team</span>
-                    <h3>Premium</h3>
-                    <div class="pkg-price">Rp 2.950.000</div>
-                    <ul class="pkg-features">
-                        <li>4 Fotografer Profesional</li>
-                        <li>Full Color Grading &amp; Editing</li>
-                        <li>2 Videografer</li>
-                        <li>Edit Video Sinematik (max 5 menit)</li>
-                        <li>Revisi Maximal 4 kali</li>
-                        <li>Durasi 6 Jam di lokasi</li>
-                        <li>Pengiriman Via Google Drive</li>
-                        <li>Konsumsi di tanggung client</li>
-                    </ul>
-                    <a href="https://wa.me/6287765829615" target="_blank" rel="noopener noreferrer" class="pkg-btn">Pilih Paket</a>
-                </div>
-
-                <div class="pkg-card">
-                    <span class="pkg-label">Corporate &amp; Gala Coverage</span>
-                    <h3>Pro</h3>
-                    <div class="pkg-price">Rp 4.500.000</div>
-                    <ul class="pkg-features">
-                        <li>5 Fotografer Profesional</li>
-                        <li>Full Color Grading &amp; Editing</li>
-                        <li>3 Videografer &amp; Drone Operator</li>
-                        <li>Edit Video Highlight (max 10 menit)</li>
-                        <li>Revisi Maximal 4 kali</li>
-                        <li>Durasi Full Day di lokasi</li>
-                        <li>Pengiriman Via Google Drive</li>
-                    </ul>
-                    <a href="https://wa.me/6287765829615" target="_blank" rel="noopener noreferrer" class="pkg-btn">Pilih Paket</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- DRONE -->
-        <div id="tab-drone" class="price-panel">
-            <div class="pkg-grid">
-                <div class="pkg-card">
-                    <span class="pkg-label">Raw Aerial Files</span>
-                    <h3>Basic</h3>
-                    <div class="pkg-price">Rp 450.000</div>
-                    <ul class="pkg-features">
-                        <li>Dokumentasi aerial menggunakan drone</li>
-                        <li>Durasi operasional menyesuaikan kebutuhan</li>
-                        <li>Termasuk pengambilan gambar &amp; file</li>
-                        <li>Pengiriman file via Google Drive</li>
-                        <li>Transportasi di luar harga paket</li>
-                    </ul>
-                    <a href="https://wa.me/6287765829615" target="_blank" rel="noopener noreferrer" class="pkg-btn">Pilih Paket</a>
-                </div>
-
-                <div class="pkg-card">
-                    <span class="pkg-label">2 Batteries + Editing</span>
-                    <h3>Standard</h3>
-                    <div class="pkg-price">Rp 900.000</div>
-                    <ul class="pkg-features">
-                        <li>2 baterai operasional hingga ±60 menit</li>
-                        <li>Durasi menyesuaikan kondisi lapangan</li>
-                        <li>Termasuk proses editing video</li>
-                        <li>Maksimal 1 kali revisi</li>
-                        <li>Pengiriman file via Google Drive</li>
-                    </ul>
-                    <a href="https://wa.me/6287765829615" target="_blank" rel="noopener noreferrer" class="pkg-btn">Pilih Paket</a>
-                </div>
-
-                <div class="pkg-card featured">
-                    <span class="pkg-label">3 Batteries + Full Edit</span>
-                    <h3>Premium</h3>
-                    <div class="pkg-price">Rp 1.300.000</div>
-                    <ul class="pkg-features">
-                        <li>3 baterai operasional hingga ±90 menit</li>
-                        <li>Durasi menyesuaikan kondisi lapangan</li>
-                        <li>Termasuk proses editing video</li>
-                        <li>Maksimal 2 kali revisi</li>
-                        <li>Pengiriman file via Google Drive</li>
-                    </ul>
-                    <a href="https://wa.me/6287765829615" target="_blank" rel="noopener noreferrer" class="pkg-btn">Pilih Paket</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- SYARAT & KETENTUAN -->
-        <div class="terms-card">
-            <h3>Syarat &amp; Ketentuan yang Berlaku</h3>
-            <ol>
-                <li><strong>Booking &amp; DP:</strong> Tanggal dikunci setelah DP minimal 30%.</li>
-                <li><strong>Overtime:</strong> Rp200.000 / jam jika melebihi durasi paket.</li>
-                <li><strong>Transportasi:</strong> Harga berlaku untuk DKI Jakarta &amp; sekitarnya.</li>
-                <li><strong>Kebijakan Revisi:</strong> Maksimal 4 kali revisi video dalam 7 hari.</li>
-            </ol>
-        </div>
-    </section>
-
-    <!-- =========================
-         04. TENTANG KAMI
-    ========================= -->
-    <section id="tentang" class="content-section">
-        <div class="sec-header">
-            <span class="sec-eyebrow">04 • The Studio</span>
-            <h2>Mengenal<br>Another Visual.</h2>
-        </div>
-
-        <div class="about-container">
-            <h3>PT Another Visual</h3>
-            <div class="about-role">Alif Nur Hidayat — Founder PT Another Visual</div>
-            <p>
-                Halo semuanya. Perkenalkan saya Alif Nur Hidayat selaku Founder dari
-                PT Another Visual. Saya mewakili tim mengucapkan terima kasih
-                sebesar-besarnya kepada seluruh klien, mitra, dan kru yang telah
-                mempercayakan momen berharganya kepada kami.
-            </p>
-            <p>
-                Bagi kami, PT Another Visual bukan hanya tentang foto atau video.
-                Kami percaya setiap event punya cerita, setiap momen punya makna,
-                dan tugas kami adalah mengabadikannya dengan cara terbaik agar bisa
-                terus dikenang abadi.
-            </p>
-            <p>
-                Dari tahap pra-produksi hingga hasil akhir, setiap proses dikerjakan
-                dengan dedikasi penuh. Tanpa kerja sama dan semangat solid dari tim
-                serta dukungan Anda, pencapaian ini mustahil terwujud.
-            </p>
-            <div class="about-sign">
-                Salam hangat, Alif Nur Hidayat
-                <span>Founder PT Another Visual</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- =========================
-         05. KONTAK
-    ========================= -->
-    <section id="kontak" class="content-section" style="border-bottom: none;">
-        <div class="contact-box">
-            <span class="sec-eyebrow" style="color: #E2BC8B;">05 • Start a Project</span>
-            <h2>Mari buat sesuatu<br>yang berkesan bersama.</h2>
-
-            <div class="contact-grid">
-                <a href="https://wa.me/6287765829615" target="_blank" rel="noopener noreferrer" class="contact-item">
-                    <small>Pesan Langsung</small>
-                    <h4>WhatsApp</h4>
-                    <span>+62 877 6582 9615</span>
-                </a>
-
-                <a href="mailto:anothervisualjakarta@gmail.com" class="contact-item">
-                    <small>Keperluan Bisnis</small>
-                    <h4>Email</h4>
-                    <span>anothervisualjakarta@gmail.com</span>
-                </a>
-
-                <a href="https://instagram.com/anothervisual_creative" target="_blank" rel="noopener noreferrer" class="contact-item">
-                    <small>Sosial Media</small>
-                    <h4>Instagram</h4>
-                    <span>@anothervisual_creative</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-</main>
-
-<!-- =========================
-     FOOTER
-========================= -->
 <footer>
-    <div>© <span id="currentYear"></span> PT Another Visual. All rights reserved.</div>
-
-    <div class="social-row">
-        <a href="https://instagram.com/anothervisual_creative" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="Instagram">
-            <svg viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>
-        </a>
-        <a href="https://wa.me/6287765829615" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="WhatsApp">
-            <svg viewBox="0 0 24 24"><path d="M12 2a9.9 9.9 0 0 0-8.55 14.9L2 22l5.27-1.38A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.93 12L18.1 17.3l-3.12.82-.18.03a8 8 0 0 1-4.03-1.08l-.27-.16-2.95.77.79-2.82-.18-.28A8 8 0 1 1 12 4Zm-3.3 3.7c-.2 0-.5.08-.7.32-.2.23-.76.75-.76 1.82s.78 2.11.89 2.26c.11.14 1.53 2.46 3.75 3.34.52.2.93.32 1.25.41.53.17 1.01.14 1.39.08.42-.06 1.3-.53 1.48-1.04.18-.51.18-.95.13-1.04-.05-.09-.2-.14-.42-.25-.22-.11-1.3-.64-1.5-.71-.2-.08-.35-.11-.5.11-.15.23-.58.71-.71.86-.13.15-.26.17-.48.06-.22-.11-.93-.34-1.77-1.09-.65-.58-1.09-1.3-1.22-1.52-.13-.23-.01-.35.1-.46.1-.1.22-.26.33-.39.11-.13.15-.23.22-.38.07-.15.04-.28-.02-.39-.06-.11-.5-1.2-.69-1.64-.18-.43-.36-.37-.5-.38Z"/></svg>
-        </a>
-    </div>
-
-    <span id="deviceInfo"></span>
+<div><div class="foot-brand"> Another Visual</div><div>© 2027 PT Another Visual. All rights reserved.</div></div>
+<div class="social-row">
+<a href="https://instagram.com/anothervisual_creative" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg></a>
+<a href="https://wa.me/6287765829615" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a9.9 9.9 0 0 0-8.55 14.9L2 22l5.27-1.38A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.93 12L18.1 17.3l-3.12.82-.18.03a8 8 0 0 1-4.03-1.08l-.27-.16-2.95.77.79-2.82-.18-.28A8 8 0 1 1 12 4Zm-3.3 3.7c-.2 0-.5.08-.7.32-.2.23-.76.75-.76 1.82s.78 2.11.89 2.26c.11.14 1.53 2.46 3.75 3.34.52.2.93.32 1.25.41.53.17 1.01.14 1.39.08.42-.06 1.3-.53 1.48-1.04.18-.51.18-.95.13-1.04-.05-.09-.2-.14-.42-.25-.22-.11-1.3-.64-1.5-.71-.2-.08-.35-.11-.5.11-.15.23-.58.71-.71.86-.13.15-.26.17-.48.06-.22-.11-.93-.34-1.77-1.09-.65-.58-1.09-1.3-1.22-1.52-.13-.23-.01-.35.1-.46.1-.1.22-.26.33-.39.11-.13.15-.23.22-.38.07-.15.04-.28-.02-.39-.06-.11-.5-1.2-.69-1.64-.18-.43-.36-.37-.5-.38Z"/></svg></a>
+<a href="/cdn-cgi/l/email-protection#e2838c8d968a8790948b9197838e88838983909683a2858f838b8ecc818d8f" class="social-circle" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5Zm2.3.5L12 11l7.7-5.5H4.3ZM4 7.4V19h16V7.4L12 13 4 7.4Z"/></svg></a>
+</div>
 </footer>
 
-<!-- =========================
-     LIGHTBOX SLIDER MODAL (ALL PHOTOS UNLOCKED)
-========================= -->
-<div class="slider-modal" id="sliderModal" aria-hidden="true">
-    <div class="slider-content">
-        <div class="slider-title" id="sliderTitle"></div>
-        <button class="modal-action slider-close" id="sliderClose" aria-label="Tutup">×</button>
-        <button class="modal-action slider-prev" id="sliderPrev" aria-label="Sebelumnya">‹</button>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 
-        <div class="slider-img-wrap skeleton-box" id="sliderWrapper">
-            <img id="sliderImage" class="slider-img" src="" alt="Portfolio">
-            <video id="sliderNativeVideo" class="slider-native-video" controls autoplay playsinline preload="auto"></video>
-            <iframe id="sliderVideo" class="slider-video" src="" allow="autoplay; fullscreen" allowfullscreen></iframe>
-        </div>
+/* Nav mobile */
+const menuToggle=document.getElementById("menuToggle"),navMenu=document.getElementById("navMenu");
+if(menuToggle&&navMenu){
+menuToggle.onclick=()=>{const o=navMenu.classList.toggle("show");menuToggle.setAttribute("aria-expanded",o)};
+document.querySelectorAll(".nav-list a").forEach(a=>a.onclick=()=>{navMenu.classList.remove("show");menuToggle.setAttribute("aria-expanded","false")});
+}
+/* Reveal + Counter + Progress */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");e.target.querySelectorAll("[data-count]").forEach(c=>{let n=+c.dataset.count,v=0;let iv=setInterval(()=>{v+=Math.ceil(n/30);if(v>=n){v=n;clearInterval(iv)}c.textContent=v+"+"},40)})}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>ro.observe(el));
+window.addEventListener("scroll",()=>{const h=document.documentElement;const p=document.getElementById("progress");if(p)p.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true});
+/* 3D Tilt */
+document.querySelectorAll(".tilt").forEach(el=>{
+el.addEventListener("mousemove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`});
+el.addEventListener("mouseleave",()=>el.style.transform="");
+});
+/* Ripple */
+document.querySelectorAll(".btn,.folder-btn,.price-tab,.pkg-btn,.social-circle,.menu-toggle,.modal-action,.back-btn").forEach(b=>b.addEventListener("click",e=>{const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),c=document.createElement("span");c.className="ripple";c.style.width=c.style.height=s+"px";c.style.left=(e.clientX-r.left-s/2)+"px";c.style.top=(e.clientY-r.top-s/2)+"px";b.appendChild(c);c.addEventListener("animationend",()=>c.remove())}));
+/* Skeleton */
+function initSkeleton(){document.querySelectorAll(".skeleton").forEach(box=>{const img=box.querySelector("img");if(!img)return;const done=()=>box.classList.add("loaded");if(img.complete&&img.naturalHeight!==0)done();else{img.addEventListener("load",done,{once:true});img.addEventListener("error",done,{once:true})}})}
+initSkeleton();
+/* Marquee */
+const mq=document.getElementById("mqTrack");
+if(mq){const words=["Wedding ","Engagement ","Wisuda ","Event ","Drone Aerial ","Videography ","Sinematik ","Another Visual "];mq.innerHTML=(words.concat(words)).map(w=>`<span>${w}</span>`).join("")}
+document.addEventListener("contextmenu",e=>{if(e.target.tagName==="IMG")e.preventDefault()});
+document.addEventListener("dragstart",e=>{if(e.target.tagName==="IMG")e.preventDefault()});
 
-        <button class="modal-action slider-next" id="sliderNext" aria-label="Berikutnya">›</button>
-        <div class="slider-counter" id="sliderCounter">1 / 1</div>
-    </div>
-</div>
-
-<script>
-    document.getElementById("currentYear").textContent = new Date().getFullYear();
-
-    function detectDevice() {
-        const width = window.innerWidth;
-        let device = "Desktop";
-        if (width <= 600) device = "Mobile";
-        else if (width <= 900) device = "Tablet";
-        document.body.dataset.device = device.toLowerCase();
-    }
-    detectDevice();
-    window.addEventListener("resize", detectDevice, { passive: true });
-
-    /* SKELETON SHIMMER HANDLER */
-    document.querySelectorAll(".skeleton-box").forEach(box => {
-        const img = box.querySelector("img");
-        if (!img) return;
-        const done = () => box.classList.add("loaded");
-        if (img.complete && img.naturalHeight !== 0) done();
-        else {
-            img.addEventListener("load", done, { once: true });
-            img.addEventListener("error", done, { once: true });
-        }
-    });
-
-    /* BUTTON RIPPLE EFFECT */
-    document.querySelectorAll(".btn-pill, .filter-chip, .pkg-btn, .social-circle, .menu-toggle, .modal-action").forEach(btn => {
-        btn.addEventListener("click", function (e) {
-            const rect = this.getBoundingClientRect();
-            const size = Math.max(rect.width, rect.height);
-            const circle = document.createElement("span");
-            circle.className = "ripple-effect";
-            circle.style.width = circle.style.height = `${size}px`;
-            circle.style.left = `${e.clientX - rect.left - size / 2}px`;
-            circle.style.top = `${e.clientY - rect.top - size / 2}px`;
-            this.appendChild(circle);
-            circle.addEventListener("animationend", () => circle.remove());
-        });
-    });
-
-    /* MOBILE MENU TOGGLE */
-    const menuToggle = document.getElementById("menuToggle");
-    const navMenu = document.getElementById("navMenu");
-    menuToggle.addEventListener("click", () => {
-        const isOpen = navMenu.classList.toggle("show");
-        menuToggle.setAttribute("aria-expanded", isOpen);
-    });
-    document.querySelectorAll(".nav-list a").forEach(link => {
-        link.addEventListener("click", () => {
-            navMenu.classList.remove("show");
-            menuToggle.setAttribute("aria-expanded", "false");
-        });
-    });
-
-    /* SCROLLSPY NAVIGATION */
-    const sections = document.querySelectorAll("main section");
-    const navLinks = document.querySelectorAll(".nav-list a");
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                navLinks.forEach(link => link.classList.remove("active"));
-                const activeLink = document.querySelector(`.nav-list a[href="#${entry.target.id}"]`);
-                if (activeLink) activeLink.classList.add("active");
-            }
-        });
-    }, { rootMargin: "-35% 0px -55% 0px" });
-    sections.forEach(sec => observer.observe(sec));
-
-    /* PORTFOLIO FILTER */
-    const filterButtons = document.querySelectorAll(".filter-chip");
-    const portfolioItems = document.querySelectorAll(".portfolio-card");
-    filterButtons.forEach(button => {
-        button.addEventListener("click", () => {
-            const filter = button.dataset.filter;
-            filterButtons.forEach(btn => btn.classList.remove("active"));
-            button.classList.add("active");
-            portfolioItems.forEach(item => {
-                item.classList.toggle("hidden", !(filter === "all" || item.classList.contains(filter)));
-            });
-        });
-    });
-
-    /* PRICELIST TABS */
-    const priceTabs = document.querySelectorAll(".price-tab");
-    const pricePanels = document.querySelectorAll(".price-panel");
-    priceTabs.forEach(tab => {
-        tab.addEventListener("click", () => {
-            priceTabs.forEach(t => t.classList.remove("active"));
-            pricePanels.forEach(p => p.classList.remove("active"));
-            tab.classList.add("active");
-            document.getElementById(tab.dataset.tab).classList.add("active");
-        });
-    });
-
-    /* LIGHTBOX MODAL + INSTANT PRELOAD (ALL 95+ PHOTOS & VIDEOS FULLY UNLOCKED) */
-    const sliderModal = document.getElementById("sliderModal");
-    const sliderWrapper = document.getElementById("sliderWrapper");
-    const sliderImage = document.getElementById("sliderImage");
-    const sliderNativeVideo = document.getElementById("sliderNativeVideo");
-    const sliderVideo = document.getElementById("sliderVideo");
-    const sliderTitle = document.getElementById("sliderTitle");
-    const sliderCounter = document.getElementById("sliderCounter");
-    const sliderPrevBtn = document.getElementById("sliderPrev");
-    const sliderNextBtn = document.getElementById("sliderNext");
-    const videoCardsList = Array.from(document.querySelectorAll(".portfolio-card.videography"));
-    let currentImages = [];
-    let currentIndex = 0;
-    let currentVideoIndex = -1;
-
-    sliderImage.addEventListener("load", () => sliderWrapper.classList.add("loaded"));
-    sliderImage.addEventListener("error", () => sliderWrapper.classList.add("loaded"));
-    
-    // Iframe load listener to instantly remove loading skeleton when Google Drive video is ready
-    sliderVideo.addEventListener("load", () => {
-        sliderWrapper.classList.add("loaded");
-    });
-
-    function openVideoSlider(index) {
-        if (index < 0 || index >= videoCardsList.length) return;
-        currentImages = [];
-        currentVideoIndex = index;
-        const card = videoCardsList[index];
-        const vid = card.dataset.vid;
-        
-        sliderWrapper.classList.remove("loaded");
-        sliderImage.style.display = "none";
-        if (sliderNativeVideo) {
-            sliderNativeVideo.pause();
-            sliderNativeVideo.style.display = "none";
-        }
-        
-        sliderVideo.style.display = "block";
-        // Use Google Drive preview embed with autoplay
-        sliderVideo.src = `https://drive.google.com/file/d/${vid}/preview?autoplay=1`;
-        
-        // Fallback timer to ensure skeleton shimmer disappears smoothly even if load event is delayed by browser
-        setTimeout(() => {
-            sliderWrapper.classList.add("loaded");
-        }, 800);
-
-        sliderPrevBtn.style.display = "flex";
-        sliderNextBtn.style.display = "flex";
-        sliderTitle.textContent = card.dataset.title || "";
-        sliderCounter.textContent = `${index + 1} / ${videoCardsList.length}`;
-        sliderModal.classList.add("active");
-        sliderModal.setAttribute("aria-hidden", "false");
-        document.body.classList.add("no-scroll");
-    }
-
-    function openSlider(images, title) {
-        if (!Array.isArray(images) || !images.length) return;
-        currentVideoIndex = -1;
-        sliderNativeVideo.pause();
-        sliderNativeVideo.removeAttribute("src");
-        sliderNativeVideo.load();
-        sliderNativeVideo.style.display = "none";
-        sliderVideo.style.display = "none";
-        sliderVideo.src = "";
-        sliderImage.style.display = "block";
-        sliderPrevBtn.style.display = "flex";
-        sliderNextBtn.style.display = "flex";
-        currentImages = images;
-        currentIndex = 0;
-        sliderTitle.textContent = title || "";
-        sliderModal.classList.add("active");
-        sliderModal.setAttribute("aria-hidden", "false");
-        document.body.classList.add("no-scroll");
-        updateSlider();
-    }
-
-    function updateSlider() {
-        if (!currentImages.length) return;
-        sliderWrapper.classList.remove("loaded");
-        sliderImage.src = currentImages[currentIndex];
-        sliderCounter.textContent = `${currentIndex + 1} / ${currentImages.length}`;
-        if (currentImages.length > 1) {
-            const preload = new Image();
-            preload.src = currentImages[(currentIndex + 1) % currentImages.length];
-        }
-    }
-
-    function nextSlide() {
-        if (currentVideoIndex !== -1) {
-            openVideoSlider((currentVideoIndex + 1) % videoCardsList.length);
-            return;
-        }
-        currentIndex = (currentIndex + 1) % currentImages.length;
-        updateSlider();
-    }
-
-    function prevSlide() {
-        if (currentVideoIndex !== -1) {
-            openVideoSlider((currentVideoIndex - 1 + videoCardsList.length) % videoCardsList.length);
-            return;
-        }
-        currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
-        updateSlider();
-    }
-
-    function closeSlider() {
-        sliderModal.classList.remove("active");
-        sliderModal.setAttribute("aria-hidden", "true");
-        document.body.classList.remove("no-scroll");
-        sliderImage.src = "";
-        if (sliderNativeVideo) {
-            sliderNativeVideo.pause();
-            sliderNativeVideo.removeAttribute("src");
-            sliderNativeVideo.style.display = "none";
-        }
-        sliderVideo.src = "";
-        sliderVideo.style.display = "none";
-        sliderImage.style.display = "block";
-        currentImages = [];
-        currentVideoIndex -1;
-    }
-
-    sliderNextBtn.addEventListener("click", nextSlide);
-    sliderPrevBtn.addEventListener("click", prevSlide);
-    document.getElementById("sliderClose").addEventListener("click", closeSlider);
-    sliderModal.addEventListener("click", e => { if (e.target === sliderModal) closeSlider(); });
-
-    portfolioItems.forEach(item => {
-        item.addEventListener("click", () => {
-            try {
-                if (item.dataset.video) {
-                    openVideoSlider(videoCardsList.indexOf(item));
-                } else {
-                    openSlider(JSON.parse(item.dataset.images), item.dataset.title);
-                }
-            } catch (err) { console.error(err); }
-        });
-    });
-
-    document.addEventListener("keydown", e => {
-        if (!sliderModal.classList.contains("active")) return;
-        if (e.key === "ArrowRight") nextSlide();
-        if (e.key === "ArrowLeft") prevSlide();
-        if (e.key === "Escape") closeSlider();
-    });
-
-    let touchStartX = 0;
-    sliderModal.addEventListener("touchstart", e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-    sliderModal.addEventListener("touchend", e => {
-        const diff = e.changedTouches[0].screenX - touchStartX;
-        if (Math.abs(diff) >= 50) diff < 0 ? nextSlide() : prevSlide();
-    }, { passive: true });
-
-    document.addEventListener("contextmenu", e => {
-        if (e.target.tagName === "IMG") e.preventDefault();
-    });
-    document.addEventListener("dragstart", e => { if (e.target.tagName === "IMG") e.preventDefault(); });
 </script>
-
-<audio id="backgroundMusic" loop>
-    <source src="musik/musik.mp3" type="audio/mpeg">
-</audio>
-<script>
-    const music = document.getElementById("backgroundMusic");
-    music.volume = 0.5;
-    window.addEventListener("load", () => { music.play().catch(() => {}); });
-</script>
-
-</body>
+<audio id="backgroundMusic" loop><source src="musik/musik.mp3" type="audio/mpeg"></audio>
+<script>const music=document.getElementById("backgroundMusic");music.volume=0.5;window.addEventListener("load",()=>{music.play().catch(()=>{})});</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ce62f36872cec7',t:'MTc5Nzc2Njk3Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ce62f36872cec7',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
